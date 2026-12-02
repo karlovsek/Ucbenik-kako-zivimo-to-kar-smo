@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="sl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozavestiti skrite sposobnosti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Slog povzet po zbirki Senzorna prenova: ozek bralni stolpec, lepljivo kazalo, ponavljajoč se ritem okvirjev v vsakem poglavju. */
+:root{
+  --bg:#F2F5F3; --surface:#FBFCFB; --ink:#1D2826; --muted:#56645F; --line:#D3DDD9;
+  --accent:#2E6B66; --accent-soft:#DDEBE8;
+  --warm:#9A6418; --warm-soft:#F5EBD8;
+  --ventral:#3B8456; --ventral-soft:#E0EFE4;
+  --dorsal:#4F5F7A; --dorsal-soft:#E2E7EF;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Literata", Georgia, "Times New Roman", serif;
+  --measure:66ch;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121917; --surface:#18211E; --ink:#E2E9E6; --muted:#9BA9A4; --line:#2C3834;
+  --accent:#7DC3BB; --accent-soft:#1E3431;
+  --warm:#E2B46A; --warm-soft:#2D2617;
+  --ventral:#72C390; --ventral-soft:#1A2E22;
+  --dorsal:#9DB0CF; --dorsal-soft:#1F2633;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121917; --surface:#18211E; --ink:#E2E9E6; --muted:#9BA9A4; --line:#2C3834;
+  --accent:#7DC3BB; --accent-soft:#1E3431;
+  --warm:#E2B46A; --warm-soft:#2D2617;
+  --ventral:#72C390; --ventral-soft:#1A2E22;
+  --dorsal:#9DB0CF; --dorsal-soft:#1F2633;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.12rem;line-height:1.72;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:48px;padding-block:40px 80px}
+@media (min-width:1020px){.shell{grid-template-columns:260px minmax(0,1fr)}}
+
+/* Kazalo */
+.toc{font-family:var(--f-display);font-size:.9rem;line-height:1.35;min-width:0}
+@media (min-width:1020px){.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding-right:8px}}
+.toc details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--surface)}
+@media (min-width:1020px){.toc details{border:0;padding:0;background:none}.toc summary{pointer-events:none;list-style:none}.toc summary::-webkit-details-marker{display:none}}
+.toc summary{cursor:pointer;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--muted)}
+.toc ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:1px}
+.toc .part{margin-top:14px}
+.toc .part a{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.toc a{display:flex;gap:10px;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--accent-soft)}
+.toc a span{color:var(--muted);font-variant-numeric:tabular-nums;min-width:1.5em}
+
+main{min-width:0}
+.col{max-width:var(--measure);display:grid;gap:16px}
+
+/* Naslovnica */
+.hero{display:grid;gap:20px;padding-bottom:40px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.kicker{font-family:var(--f-display);font-size:.8rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:1.22rem;line-height:1.6;max-width:56ch}
+.hero .author{font-family:var(--f-display);font-size:1.05rem;color:var(--muted)}
+.hero .author strong{color:var(--ink);font-weight:600}
+.hero-art{width:120px}
+.hero-art svg{width:100%;height:auto;display:block}
+@media (min-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr) 180px;column-gap:32px}
+  .hero>*{grid-column:1}
+  .hero>.hero-art{grid-column:2;grid-row:1 / span 4;align-self:center;width:100%}
+}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--f-display);font-size:.88rem;color:var(--muted)}
+
+/* Poglavja */
+section.ch{display:grid;gap:22px;margin-bottom:84px;scroll-margin-top:24px}
+.part-head{margin:24px 0 56px;padding:28px 0;border-top:2px solid var(--ink);display:grid;gap:8px;scroll-margin-top:24px}
+.part-head .kicker{color:var(--muted)}
+.part-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem)}
+.part-head p{color:var(--muted);max-width:56ch}
+.ch-eyebrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-family:var(--f-display);font-size:.8rem;color:var(--muted)}
+.ch-eyebrow b{color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.ch h2{font-size:clamp(1.55rem,3.3vw,2.1rem);letter-spacing:-.01em}
+.ch h3{font-size:1.18rem;margin-top:8px}
+.ch .short{font-size:1.16rem;color:var(--muted);font-style:italic;max-width:var(--measure)}
+.ch ul,.ch ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+strong{font-weight:600}
+
+/* Okvirji */
+.box{border-radius:12px;padding:20px 22px;display:grid;gap:10px;max-width:var(--measure)}
+.box-label{font-family:var(--f-display);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.box-label small{font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-left:8px;font-size:.95em}
+.kljucne{background:var(--accent-soft)} .kljucne .box-label{color:var(--accent)}
+.vprasanja{border:1.5px dashed var(--line);background:var(--surface)} .vprasanja .box-label{color:var(--muted)}
+.varno{background:var(--dorsal-soft)} .varno .box-label{color:var(--dorsal)}
+.razlaga{border:1.5px solid var(--warm);background:var(--surface)} .razlaga .box-label{color:var(--warm)}
+.prosojnica{background:var(--warm-soft)} .prosojnica .box-label{color:var(--warm)}
+.izpred{background:var(--warm-soft);border-left:3px solid var(--warm)} .izpred .box-label{color:var(--warm)}
+.prosojnica .opomba{font-size:.95rem;font-style:italic;color:var(--muted)}
+.box-label::before{content:"";display:inline-block;width:1.45em;height:1.45em;margin:-.3em .55em 0 0;vertical-align:middle;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.kljucne{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.vprasanja{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5v.4M12 17h.01'/%3E%3C/svg%3E")}
+.varno{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z'/%3E%3C/svg%3E")}
+.razlaga{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.3-4.3'/%3E%3C/svg%3E")}
+.izpred{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H10l-5 4v-4H4z'/%3E%3Cpath d='M8 9.5h8M8 12.5h5'/%3E%3C/svg%3E")}
+.prosojnica{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='1.5'/%3E%3Cpath d='M12 16v4M8.5 20h7'/%3E%3C/svg%3E")}
+.box ul,.box ol{padding-left:1.2em}
+.prosojnica .lead{font-weight:600}
+.rec{text-decoration:underline dotted var(--muted);text-underline-offset:3px}
+dl.levels{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}
+dl.levels dt{font-family:var(--f-display);font-weight:600;color:var(--warm);padding-top:.1em}
+dl.levels dd{margin:0}
+@media (max-width:520px){dl.levels{grid-template-columns:1fr;gap:2px}dl.levels dd{margin-bottom:8px}}
+details.radoved{max-width:var(--measure);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.radoved summary{cursor:pointer;padding:14px 20px;font-family:var(--f-display);font-weight:600;font-size:.95rem;color:var(--ink);list-style-position:outside}
+details.radoved summary::marker{color:var(--accent)}
+details.radoved summary span{font-weight:400;color:var(--muted);font-size:.85rem;margin-left:6px}
+details.radoved .in{padding:0 20px 18px;display:grid;gap:12px;font-size:1.02rem}
+blockquote{margin:0;padding:4px 0 4px 16px;border-left:3px solid var(--accent);font-style:italic}
+.geslo{max-width:var(--measure);padding:2px 0 2px 16px;border-left:3px solid var(--warm);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--accent)}
+/* Prava razkošja (Za konec) */
+
+/* Stopnice (poglavje 4) */
+.stairs{display:grid;gap:8px;max-width:var(--measure)}
+.stair{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stair .n{font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1;color:var(--warm);font-variant-numeric:tabular-nums}
+.stair h4{font-size:1rem;margin-bottom:2px}
+.stair p{font-size:1rem;line-height:1.55}
+.stair:nth-child(2){margin-left:4%}.stair:nth-child(3){margin-left:8%}.stair:nth-child(4){margin-left:12%}
+.stair:nth-child(5){margin-left:16%;border-color:var(--ventral);background:var(--ventral-soft)}
+.stair:nth-child(5) .n{color:var(--ventral)}
+@media (max-width:520px){.stair:nth-child(n){margin-left:0}}
+
+/* Štiri ravni (poglavje 15) */
+.cards4{display:grid;grid-template-columns:1fr;gap:12px;max-width:860px}
+@media (min-width:720px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start;min-width:0}
+.card h4{font-size:1rem;color:var(--accent)}
+.card p{font-size:.98rem;line-height:1.55}
+
+/* Tabele */
+table{border-collapse:collapse;width:100%;font-size:.98rem;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tbl{max-width:820px}
+.tbl table{min-width:560px}
+.scroll-x{overflow-x:auto}
+.photos td img{width:132px;height:auto;border-radius:6px;display:block}
+.photos td:nth-child(3){font-family:var(--f-display);font-size:.9rem}
+.journal table{table-layout:fixed}
+.journal th:first-child{width:24%}
+.journal th,.journal td{border:1px solid var(--line)}
+.journal td{height:80px}
+
+dl.gloss{display:grid;gap:14px;margin:0}
+.refs li{font-size:1rem}
+.refs .why{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-top:24px;font-family:var(--f-display);font-size:.85rem;color:var(--muted);display:grid;gap:8px;max-width:var(--measure)}
+
+/* Tisk: na zaslonu skrito */
+.print-toc{display:none}
+.print-btn{margin-top:14px;font-family:var(--f-display);font-size:.8rem;font-weight:600;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+
+/* Zlata uvodna stran */
+.gold-page{position:relative;margin:0 0 56px;padding:64px 44px;border-radius:6px;overflow:hidden;color:#4A3610;
+  background:radial-gradient(ellipse at 50% 30%,#FFFBEF 0%,#FBF1D6 55%,#F1DFAE 100%)}
+.gold-frame{position:absolute;inset:14px;border:1.5px solid #C49A3C;pointer-events:none}
+.gold-frame::after{content:"";position:absolute;inset:5px;border:.6px solid #D4B060}
+.gold-corner{position:absolute;width:74px;height:74px;fill:none;stroke:url(#goldg);stroke-width:1.5;stroke-linecap:round}
+.gold-page svg .f{fill:url(#goldg);stroke:none}
+.gold-corner.tl{top:8px;left:8px}.gold-corner.tr{top:8px;right:8px;transform:scaleX(-1)}
+.gold-corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.gold-corner.br{bottom:8px;right:8px;transform:scale(-1,-1)}
+.gold-in{position:relative;max-width:780px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.gold-sun{width:230px;height:auto;fill:none;stroke:url(#goldg);stroke-linecap:round;margin-bottom:12px}
+.gold-kicker{margin:0;font-family:var(--f-display);font-size:.78rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#9C7224}
+.gold-page h2{margin:.35em 0 0;padding:0 .15em .06em;display:inline-block;background-repeat:no-repeat;font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;letter-spacing:-.01em;
+  color:#9A6A16;background:linear-gradient(100deg,#8A5E12 0%,#C9973A 30%,#E8C46C 48%,#A87420 66%,#7E550F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gold-en{margin:.5em 0 0;font-style:italic;font-size:1.2rem;color:#8C6A2A}
+.gold-lede{margin:.9em 0 0;max-width:48ch;font-size:1.05rem;line-height:1.5;color:#5A4519}
+.gold-rule{width:200px;height:14px;fill:none;stroke:url(#goldg);margin:22px 0}
+.gold-list{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+@media (max-width:720px){.gold-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gold-page{padding:52px 24px}}
+@media (max-width:420px){.gold-list{grid-template-columns:1fr}}
+.gl{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.gl-ico{width:52px;height:52px;padding:12px;box-sizing:border-box;border-radius:50%;border:1.3px solid #C9A04A;
+  background:radial-gradient(circle at 35% 30%,#FFFDF5,#F6E7BD);box-shadow:0 0 0 3px #FBF1D6,0 0 0 4px #E2C477;
+  fill:none;stroke:url(#goldg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gl div{display:grid;gap:1px}
+.gl strong{font-family:var(--f-display);font-weight:600;font-size:.98rem;line-height:1.25;color:#4A3610}
+.gl span{font-style:italic;font-size:.84rem;color:#94733A}
+.gold-foot{margin:0;font-style:italic;color:#8C6A2A}
+
+/* Tisk: A4, belo ozadje, kazalo s številkami strani */
+@page{
+  size:A4;margin:20mm 18mm 18mm;
+  @top-right{content:"Marjan Ogorevc · Kako lahko živimo to, kar smo";font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:7.5pt;color:#8a8f8d}
+  @bottom-center{content:counter(page);font-family:"Bricolage Grotesque","Segoe UI",sans-serif;font-size:9pt;color:#444}
+}
+@page :first{
+  @top-right{content:none}
+  @bottom-center{content:none}
+}
+@media print{
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+    --bg:#fff; --surface:#fff; --ink:#1D2826; --muted:#56645F; --line:#C9D3CF;
+    --accent:#2E6B66; --accent-soft:#DDEBE8;
+    --warm:#9A6418; --warm-soft:#F5EBD8;
+    --ventral:#3B8456; --ventral-soft:#E0EFE4;
+    --dorsal:#4F5F7A; --dorsal-soft:#E2E7EF;
+    --measure:80ch;
+    color-scheme:light;
+  }
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{font-size:9.6pt}
+  body{background:#fff;font-size:1.12rem;line-height:1.5;padding:0}
+  a{color:inherit;text-decoration:none}
+  .shell{display:block;max-width:none;padding:0}
+  nav.toc{display:none!important}
+
+  p,li,dd{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  .print-toc li,td,th,dl.levels dd{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+
+  .hero{border-bottom:0;margin:0;padding:28mm 0 0;break-after:page;grid-template-columns:1fr}
+  .hero>.hero-art{grid-column:1;grid-row:auto;width:62mm;margin-bottom:8mm}
+  .hero h1{font-size:3.4rem}
+
+
+  @page gold{margin:0;@top-right{content:none}@bottom-center{content:none}}
+  .gold-page{page:gold;break-before:page;break-after:page;margin:0;border-radius:0;width:210mm;height:296mm;box-sizing:border-box;padding:24mm 22mm;display:flex;align-items:center;justify-content:center}
+  .gold-frame{inset:9mm}
+  .gold-frame::after{inset:1.6mm}
+  .gold-corner{width:30mm;height:30mm;stroke-width:1.8}
+  .gold-corner.tl{top:6mm;left:6mm}.gold-corner.tr{top:6mm;right:6mm}.gold-corner.bl{bottom:6mm;left:6mm}.gold-corner.br{bottom:6mm;right:6mm}
+  .gold-in{max-width:none;width:100%}
+  .gold-page h2{font-size:3.6rem}
+  .gl-ico{width:58px;height:58px;padding:14px}
+  .gold-list{gap:16pt 10pt}
+  .gold-page p,.gl strong,.gl span{text-align:center;hyphens:manual;-webkit-hyphens:manual}
+  .hero{break-after:auto}
+  .print-toc{display:block;break-before:page;break-after:page;font-family:var(--f-display)}
+  .print-toc h2{font-size:2rem;margin-bottom:18pt}
+  .print-toc ol{list-style:none;margin:0;padding:0}
+  .print-toc li{display:flex;align-items:baseline;gap:6px;font-size:.98rem;line-height:1.3;padding:1.6pt 0;break-inside:avoid}
+  .print-toc li.part{font-weight:700;font-size:1rem;margin-top:9pt;break-after:avoid}
+  .print-toc li.part:first-child{margin-top:0}
+  .print-toc .n{min-width:2em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .print-toc .dots{flex:1;border-bottom:1px dotted #9aa3a0;transform:translateY(-3px);min-width:12px}
+  .print-toc .pg{min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+
+  .part-head{break-before:page;margin:0 0 20pt;padding:10mm 0 14pt}
+  section.ch{margin-bottom:26pt;display:block}
+  section.ch>*+*{margin-top:12pt}
+  #ravni,#p9,#p10{break-before:page}
+  .ch .short{break-after:avoid}
+  h2,h3,h4,.ch-eyebrow,.box-label,.kicker{break-after:avoid}
+  .box,.card,.stair,.tbl,table,tr,details.radoved,blockquote,.geslo,dl.levels{break-inside:avoid}
+  .tbl.deljiva,.tbl.deljiva table{break-inside:auto}
+  p,li{orphans:3;widows:3}
+  .col{display:block}
+  .col>*{margin-top:0;margin-bottom:0}
+  .col>*+*{margin-top:8pt}
+  .ch .col>h3{margin-top:14pt}
+
+  .cards4,.tbl,.stairs{max-width:none}
+  .cards4{grid-template-columns:1fr 1fr;gap:8pt}
+  .tbl table{min-width:0}
+  .scroll-x{overflow:visible}
+  .journal td{height:30mm}
+  .photos td img{width:34mm}
+
+  .box{padding:10pt 12pt;border-radius:0 6px 6px 0;border:1px solid var(--line)}
+  .kljucne{background:#fff;border-left:3px solid var(--accent)}
+  .varno{background:#fff;border-left:3px solid var(--dorsal)}
+  .prosojnica{background:var(--warm-soft);border-left:3px solid var(--warm)}
+  .izpred{background:var(--warm-soft);border-left:3px solid var(--warm)}
+  .vprasanja{border:1px dashed #9aa3a0;border-radius:6px}
+  .razlaga{border:1.5px solid var(--warm);border-radius:6px}
+  .card,.stair{background:#fff;border:1px solid var(--line);border-radius:6px}
+  .stair:nth-child(5){background:#fff;border:1.5px solid var(--ventral)}
+
+  details.radoved{background:#fff;border-left:3px solid var(--muted);border-radius:0 6px 6px 0}
+  details.radoved::details-content{content-visibility:visible;display:block}
+  details.radoved summary{list-style:none;padding:10pt 12pt 6pt}
+  details.radoved summary::-webkit-details-marker{display:none}
+  details.radoved .in{padding:0 12pt 10pt}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<nav class="toc" aria-label="Kazalo">
+  <details open id="toc-d">
+    <summary>Kazalo</summary>
+    <ol id="toc-list"></ol>
+    <button type="button" class="print-btn" id="print-btn">Natisni</button>
+  </details>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="hero-art">
+    <svg viewBox="0 0 240 200" role="img" aria-label="Pet stopnic, ki se vzpenjajo proti toplemu soncu: pot skozi pet razvojnih stopenj do lastnega poslanstva">
+      <circle cx="120" cy="104" r="96" style="fill:var(--accent-soft)"/>
+      <g style="fill:none;stroke:var(--warm);stroke-width:2;stroke-linecap:round">
+        <circle cx="176" cy="52" r="24" style="opacity:.6"/>
+        <circle cx="176" cy="52" r="36" style="opacity:.3"/>
+      </g>
+      <circle cx="176" cy="52" r="12" style="fill:var(--warm)"/>
+      <path d="M40,176 L40,154 L68,154 L68,132 L96,132 L96,110 L124,110 L124,88 L152,88 L152,66" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
+      <path d="M40,176 L200,176" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+      <circle cx="54" cy="146" r="4" style="fill:var(--accent)"/>
+    </svg>
+  </div>
+  <div class="kicker">Učbenik po predavanju · delovni osnutek</div>
+  <h1>Ozavestiti skrite sposobnosti, <em>najti svoje poslanstvo</em></h1>
+  <p class="author"><strong>Marjan Ogorevc</strong> · Kako lahko živimo to, kar smo</p>
+  <p class="lede">Učbenik o tem, kako se osvoboditi ujetosti v mrežo, prevzeti odgovornost za svoje težave, delati na sebi in prebuditi proces samozdravljenja. Nastal je po predavanju Marjana Ogorevca »Kako lahko živimo to, kar smo« in ga dopolnjuje z razlagami in vprašanji za samostojno delo.</p>
+  <div class="meta-row"><span>9 delov · 18 kratkih poglavij</span><span>2–5 min branja na poglavje</span><span>Po predavanju z 11 prosojnicami</span></div>
+</header>
+
+<section class="gold-page" id="razkosja" aria-labelledby="razkosja-h">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9C6B17"/><stop offset=".35" stop-color="#E3BF63"/>
+        <stop offset=".6" stop-color="#A8771F"/><stop offset="1" stop-color="#D8AE4E"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="gold-frame"></div>
+  <svg class="gold-corner tl" viewBox="0 0 90 90" aria-hidden="true"><path d="M3 87V24Q3 3 24 3h63"/><path d="M11 87V30Q11 11 30 11h57" style="stroke-width:.8"/><path d="M19 40q0-21 21-21" style="stroke-width:.8"/><path d="M24 24q9-3 14 4q-9 4-14-4zM24 24q-3 9 4 14q4-9-4-14z" class="f"/><path d="M3 3l5 5M8 3 3 8" style="stroke-width:.8"/><circle cx="54" cy="7" r="1.6" class="f"/><circle cx="7" cy="54" r="1.6" class="f"/></svg>
+  <svg class="gold-corner tr" viewBox="0 0 90 90" aria-hidden="true"><path d="M3 87V24Q3 3 24 3h63"/><path d="M11 87V30Q11 11 30 11h57" style="stroke-width:.8"/><path d="M19 40q0-21 21-21" style="stroke-width:.8"/><path d="M24 24q9-3 14 4q-9 4-14-4zM24 24q-3 9 4 14q4-9-4-14z" class="f"/><path d="M3 3l5 5M8 3 3 8" style="stroke-width:.8"/><circle cx="54" cy="7" r="1.6" class="f"/><circle cx="7" cy="54" r="1.6" class="f"/></svg>
+  <svg class="gold-corner bl" viewBox="0 0 90 90" aria-hidden="true"><path d="M3 87V24Q3 3 24 3h63"/><path d="M11 87V30Q11 11 30 11h57" style="stroke-width:.8"/><path d="M19 40q0-21 21-21" style="stroke-width:.8"/><path d="M24 24q9-3 14 4q-9 4-14-4zM24 24q-3 9 4 14q4-9-4-14z" class="f"/><path d="M3 3l5 5M8 3 3 8" style="stroke-width:.8"/><circle cx="54" cy="7" r="1.6" class="f"/><circle cx="7" cy="54" r="1.6" class="f"/></svg>
+  <svg class="gold-corner br" viewBox="0 0 90 90" aria-hidden="true"><path d="M3 87V24Q3 3 24 3h63"/><path d="M11 87V30Q11 11 30 11h57" style="stroke-width:.8"/><path d="M19 40q0-21 21-21" style="stroke-width:.8"/><path d="M24 24q9-3 14 4q-9 4-14-4zM24 24q-3 9 4 14q4-9-4-14z" class="f"/><path d="M3 3l5 5M8 3 3 8" style="stroke-width:.8"/><circle cx="54" cy="7" r="1.6" class="f"/><circle cx="7" cy="54" r="1.6" class="f"/></svg>
+  <div class="gold-in">
+    <svg class="gold-sun" viewBox="0 0 220 68" aria-hidden="true">
+      <path d="M8 34h64M148 34h64" style="stroke-width:1"/>
+      <path d="M40 34q16-10 32 0q-16 10-32 0zM180 34q-16-10-32 0q16 10 32 0z" style="stroke-width:.9"/>
+      <circle cx="4" cy="34" r="2" class="f"/><circle cx="216" cy="34" r="2" class="f"/>
+      <path d="M110 4v8M110 64v-8M80 34h8M140 34h-8M89 13l6 6M131 13l-6 6M89 55l6-6M131 55l-6-6" style="stroke-width:1.2"/>
+      <path d="M98 7l3 7M122 7l-3 7M83 24l7 3M137 24l-7 3M83 44l7-3M137 44l-7-3M98 61l3-7M122 61l-3-7" style="stroke-width:.8"/>
+      <circle cx="110" cy="34" r="12" style="stroke-width:1.2"/><circle cx="110" cy="34" r="6.5" class="f"/>
+    </svg>
+    <p class="gold-kicker">Preden začnete</p>
+    <h2 id="razkosja-h">Prava razkošja življenja</h2>
+    <p class="gold-en" lang="en">The real luxuries in life</p>
+    <p class="gold-lede">Kar zares šteje, je pogosto tiho in vsakdanje.</p>
+    <svg class="gold-rule" viewBox="0 0 200 14" aria-hidden="true"><path d="M2 7h80M118 7h80" style="stroke-width:.8"/><path d="M100 1l6 6-6 6-6-6z" class="f"/><circle cx="86" cy="7" r="1.5" class="f"/><circle cx="114" cy="7" r="1.5" class="f"/></svg>
+    <ol class="gold-list">
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><strong>čas</strong><span lang="en">time</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M7 12h2.5l1.2-2.2 2 4.4 1.3-2.2H17"/></svg><div><strong>zdravje</strong><span lang="en">health</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 10.5q1.2 1 2.4 0M13.6 10.5q1.2 1 2.4 0M9.5 15q2.5 1.6 5 0"/></svg><div><strong>miren um</strong><span lang="en">a quiet mind</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v2.5M5.2 9.6l1.7 1.7M18.8 9.6l-1.7 1.7"/></svg><div><strong>počasna jutra</strong><span lang="en">slow mornings</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 20.5 4l-5.8 16-3.4-6.6z"/><path d="M11.3 13.4 20.5 4"/></svg><div><strong>možnost potovanja</strong><span lang="en">ability to travel</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5V11"/><path d="M3 11h18v5H3zM5 16v3M19 16v3"/></svg><div><strong>počitek brez občutka krivde</strong><span lang="en">rest without guilt</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/><path d="M17 4.5v3M15.5 6h3"/></svg><div><strong>dober spanec</strong><span lang="en">a good night's sleep</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 14.5h6"/></svg><div><strong>mirni in »dolgočasni« dnevi</strong><span lang="en">calm and &quot;boring&quot; days</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h11V12H8l-5 3.5z"/><path d="M17.5 9H21v10.5l-4-3h-6.5V15"/></svg><div><strong>pogovori, ki imajo pomen</strong><span lang="en">meaningful conversations</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v4.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2.5 11h19"/><path d="M9.5 7.5c0-1.2 1.2-1.2 1.2-2.5M13.5 7.5c0-1.2 1.2-1.2 1.2-2.5"/></svg><div><strong>doma skuhani obroki</strong><span lang="en">home-cooked meals</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><div><strong>ljudje, ki jih imate radi</strong><span lang="en">people you love</span></div></li>
+      <li class="gl"><svg class="gl-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8.5" r="3"/><circle cx="16" cy="8.5" r="3"/><path d="M2.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5M10.5 20c0-3.2 2.5-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/></svg><div><strong>ljudje, ki imajo radi vas</strong><span lang="en">people who love you back</span></div></li>
+    </ol>
+    <svg class="gold-rule" viewBox="0 0 200 14" aria-hidden="true"><path d="M2 7h80M118 7h80" style="stroke-width:.8"/><path d="M100 1l6 6-6 6-6-6z" class="f"/><circle cx="86" cy="7" r="1.5" class="f"/><circle cx="114" cy="7" r="1.5" class="f"/></svg>
+    <p class="gold-foot">Naj vas ta seznam spremlja skozi učbenik.</p>
+  </div>
+</section>
+
+<section class="print-toc" aria-hidden="true">
+  <h2>Kazalo</h2>
+  <ol id="print-toc-list"></ol>
+</section>
+
+<section class="ch" id="uvod" data-toc="Kako brati ta učbenik" data-num="·">
+  <div class="ch-eyebrow"><b>Začetek</b><span>≈ 2 min branja</span></div>
+  <h2>Kako brati ta učbenik</h2>
+  <div class="col">
+    <p>Učbenik temelji na predavanju Marjana Ogorevca »Kako lahko živimo to, kar smo« (6. predavanje cikla »Spremenimo sebe, spremenimo svet«). Posnetek je na voljo na <a href="https://www.youtube.com/watch?v=7G24uSBOPeE">youtube.com/watch?v=7G24uSBOPeE</a>. Besedilo enajstih prosojnic s predavanja je prepisano dobesedno, iz predavateljevih besed pa so povzeti primeri, zgodbe in deli, za katere ni imel prosojnice: poglavje o sistemih in oba vodena procesa. Učbenik je razdeljen na devet delov, ki odgovarjajo na devet vprašanj predavanja; pregled je v <a href="#p1">poglavju 1</a>.</p>
+    <p>Vsako poglavje ima enak ritem:</p>
+    <ul>
+      <li><strong>Stavek bistva</strong> pod naslovom. Če nimate časa za več, preberite le tega.</li>
+      <li><strong>Prosojnica</strong>: dobeseden prepis prosojnice s predavanja. Besede, ki jih je delno zakrival predavatelj in so dopolnjene iz sobesedila, so <span class="rec">pikčasto podčrtane</span>.</li>
+      <li><strong>Razlaga</strong> v kratkih odstavkih. Primeri in zgodbe v razlagi so povzeti po predavanju; povezovalno besedilo, ključne točke in vprašanja pa so uredniški dodatek.</li>
+      <li><strong>Ključne točke</strong> in <strong>vprašanja zase</strong> za trenutek tišine ali dnevnik.</li>
+      <li>V poglavjih brez prosojnice okvir <strong>Iz predavanja</strong>: nekaj odlomkov s predavanja, rahlo urejenih (brez mašil), sicer v predavateljevih besedah.</li>
+      <li>Ponekod zložljiv okvir <strong>Za radovedne</strong> z ozadjem iz raziskav. Lahko ga preskočite.</li>
+    </ul>
+    <p>Zadnji del povzema oba vodena procesa s predavanja. Zapisana sta kot opis, ne kot navodilo za samostojno izvajanje. Na koncu je delovni del z dvema delovnima listoma: načrtom dnevne rutine in zemljevidom štirih ravni.</p>
+  </div>
+  <div class="box varno">
+    <div class="box-label">Za vašo varnost</div>
+    <p>Učbenik ne nadomešča zdravnika, psihologa ali psihoterapevta. Misli o samozdravljenju dopolnjujejo strokovno obravnavo, ne nadomeščajo je. Če vas stiska dlje časa preplavlja ali se pojavijo misli, da bi si kaj naredili, poiščite pomoč. Kadar koli lahko pokličete zaupni telefon Samarijan in Sopotnik (116 123) ali Klic v duševni stiski (01 520 99 00); v nujnem primeru pokličite 112.</p>
+  </div>
+</section>
+
+<div class="part-head" id="del1" data-toc="I · Naši potenciali: telo, energija, duh">
+  <div class="kicker">Del I</div>
+  <h2>Naši potenciali: telo, energija, duh</h2>
+  <p>Cilj predavanja, človek kot bitje na več ravneh hkrati in smer, v katero usmerimo delo na sebi.</p>
+</div>
+
+<section class="ch" id="p1" data-toc="Ozavestiti skrite sposobnosti, najti svoje poslanstvo" data-num="1">
+  <div class="ch-eyebrow"><b>Poglavje 1</b><span>≈ 3 min branja</span></div>
+  <h2>Ozavestiti skrite sposobnosti, najti svoje poslanstvo</h2>
+  <p class="short">Vsak človek ima sposobnosti, ki jih še ne pozna. Ko jih ozavesti, lažje najde to, za kar živi.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>osvoboditi se ujetosti v mrežo</li>
+      <li>reševanje svojih težav</li>
+      <li>delo na sebi</li>
+      <li>razvoj posebnih sposobnosti</li>
+      <li>ozavestiti, kje se nahajamo v skladu z razvojno stopnjo učenja misterijev</li>
+    </ul>
+    <p class="opomba">Prosojnica je imela še več točk; predavatelj je ob njej naštel še: kako prebudimo proces samozdravljenja, povečamo energijo in vplivamo na okolje; na koncu pa še šport, podjetje, družino in državo.</p>
+  </div>
+  <div class="col">
+    <p>Uvodna prosojnica postavi cilj predavanja: zavedeti se sposobnosti, ki jih že imamo, in najti svoje poslanstvo. Predavatelj je sam priznal, da je naslov »malo čuden in težko ga je definirati«. Zato ga učbenik razdeli na devet vprašanj, ki so hkrati njegovi deli:</p>
+    <ol>
+      <li><a href="#del1">Naši potenciali</a>: kaj vse smo in kam usmerimo delo na sebi.</li>
+      <li><a href="#del2">Kaj je poslanstvo</a>: pet razvojnih stopenj in kako na njihovem koncu prepoznamo poslanstvo.</li>
+      <li><a href="#del3">Smisel poslanstva</a>: merilo, po katerem vemo, da gremo v pravo smer.</li>
+      <li><a href="#del4">Visoka raven energije</a>: kako jo dvignemo in vgradimo v dan.</li>
+      <li><a href="#del5">Ko se zdi, da ne zmoremo več</a>: izstop iz mreže, razreševanje težav, opora.</li>
+      <li><a href="#del6">Skrite sposobnosti</a>: kaj razvijamo z vajo.</li>
+      <li><a href="#del7">Samozdravljenje</a>: placebo, nocebo in celostni pristop.</li>
+      <li><a href="#del8">Vpliv na okolje</a>: družina, podjetje, tim in država kot sistemi.</li>
+      <li><a href="#del9">Vodeni proces</a>: povzetka obeh procesov, ki ju je predavatelj vodil.</li>
+    </ol>
+    <p>Koraki niso strogo zaporedni. Prepletajo se, k vsakemu pa se v življenju večkrat vrnemo.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Cilj je ozavestiti sposobnosti, ki jih že imamo, in najti svoje poslanstvo.</li>
+      <li>Pot ima več korakov, ki se med seboj prepletajo.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Katere sposobnosti imate, pa jih redko uporabljate?</li>
+      <li>Kako bi danes v enem stavku opisali svoje poslanstvo?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="ravni3" data-toc="Bitje na več ravneh hkrati" data-num="2">
+  <div class="ch-eyebrow"><b>Poglavje 2</b><span>≈ 3 min branja</span></div>
+  <h2>Bitje na več ravneh hkrati</h2>
+  <p class="short">Smo zavest, energija in telo hkrati. Zdravje pomeni, da so te ravni povezane v celoto.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Zavest je v materiji, in najprej je zavest kot informacija, potem je energija in na koncu materija. In to je eno z drugim združeno in ne moremo ločevati. Lahko ločujemo za potrebe razlage, da bi lažje razumeli, vendar vse je na koncu koncev zavest.«</p>
+    <p>»Biti zdrav pomeni biti celosten, pomeni biti v ravnovesju, biti povezan navzgor, prizemljen. Zdrav biti ni samo odsotnost simptomov bolezni, ampak je nekaj več.«</p>
+    <p>»Veliko ljudi sebe ne sprejema takšne, kot so. […] Moraš se pa sprejeti takšnega, kot si.«</p>
+  </div>
+  <div class="col">
+    <p>Predavatelj človeka opisuje kot bitje, ki obstaja na več ravneh hkrati. Najprej je zavest, ki nosi informacijo. Iz nje izhaja energija, iz energije pa materija, torej tudi telo. Ravni ločujemo le zato, da jih lažje razložimo; v resnici so ena celota.</p>
+    <p>Iz tega sledi tudi širše razumevanje zdravja. Zdrav ni le tisti, ki nima simptomov, ampak tisti, ki je celosten: v ravnovesju, povezan »navzgor« in hkrati prizemljen. Zato se posledice preteklih dejanj, neprimerne hrane ali težkih okoliščin po predavateljevih besedah vedno pokažejo na več mestih hkrati: na telesu, v energiji in v psihi. To je izhodišče za celostni pristop v <a href="#p11">poglavju 15</a>.</p>
+    <h3>Sprejeti sebe</h3>
+    <p>Na vprašanje, zakaj tako poudarja, da se moramo sprejeti kot moški ali ženska, je predavatelj odgovoril preprosto: ker se veliko ljudi ne sprejema takšnih, kot so. Kdor sprejme svoje telo, svojo energijo in svojo vlogo, se s tem tudi odloči, da bo v tej smeri deloval. Sprejemanje sebe je torej prvi potencial, ki ga ozavestimo; brez njega ostanejo drugi neizkoriščeni.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Zavest, energija in materija so ena celota, ki jo ločujemo le za razlago.</li>
+      <li>Zdravje je celovitost, ne le odsotnost simptomov.</li>
+      <li>Težave se kažejo na telesu, v energiji in v psihi hkrati.</li>
+      <li>Sprejeti sebe je odločitev, ki odpre pot drugim sposobnostim.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kako se vaše trenutno počutje kaže na telesu, kako v energiji in kako v mislih?</li>
+      <li>Kateri del sebe še najtežje sprejemate?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="p4" data-toc="Delo na sebi" data-num="3">
+  <div class="ch-eyebrow"><b>Poglavje 3</b><span>≈ 4 min branja</span></div>
+  <h2>Delo na sebi</h2>
+  <p class="short">Delo na sebi se začne pri lastnem ravnovesju in zdravju, konča pa pri koristi za druge.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>naučiti se živeti bolj kakovostno in biti srečen</li>
+      <li>naučiti se biti v ravnovesju v vsaki situaciji</li>
+      <li>narediti vse, kar lahko, da smo duševno in telesno zdravi</li>
+      <li>izboljšati partnerske in druge odnose</li>
+      <li>razumeti svet, v katerem živimo</li>
+      <li>postati svoboden in videti smisel življenja</li>
+      <li>biti koristen za družbo</li>
+      <li>pospešiti evolucijo zavesti</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p>Seznam ciljev dela na sebi lahko beremo kot pot od osebnega proti skupnemu. Prvi cilji so zelo praktični: kakovostnejše in srečnejše življenje, ravnovesje v vsakdanjih situacijah, telesno in duševno zdravje ter boljši odnosi. Naslednji segajo dlje: razumeti svet, postati svoboden in videti smisel. Zadnja dva presegata posameznika: biti koristen za družbo in prispevati k razvoju zavesti.</p>
+    <h3>Sreča je znotraj</h3>
+    <p>Predavatelj je opozoril na prepričanje, ki ga skoraj vsi nosimo: »Srečen bom, ko se bo nekaj zgodilo.« Ko pride poletje, ko bodo davki nižji, ko bo partner drugačen. Kdor čaka na zunanje okoliščine, bo težko srečen. Za ponazoritev je navedel romsko modrost: veselijo se, ko dežuje, ker bo jutri sonce. Veselje torej ni nagrada za prihodnost, ampak stanje, ki ga izberemo že danes.</p>
+    <h3>Ravnovesje in odnosi</h3>
+    <p>Ravnovesja ne »postavimo« enkrat za vselej, recimo na močnem energijskem mestu. Vzpostavljamo ga vedno znova, kot tisti, ki hodi po vrvi (več o tem v <a href="#nizka">poglavju 11</a>).</p>
+    <p>Odnose po predavateljevem mnenju najbolj kvarijo jeza, dokazovanje svojega prav, zahteve, pogojevanje, obsojanje in obrekovanje. Pri tem ni pomembno le, kaj rečemo in naredimo, ampak tudi, kaj mislimo. Če o sosedu mislimo, da je zloben, bo to po njegovih besedah sosed zaznal na podzavestni ravni, in ko se srečamo, bo nerodno obema.</p>
+    <h3>Evolucija zavesti</h3>
+    <p>Zavest razvijamo na dva načina. <strong>Vodoravne</strong> tehnike nam pomagajo obvladovati vsakdan: da smo odgovorni, se zavedamo svojih dejanj in sproščamo napetosti. <strong>Navpične</strong> tehnike, kot je meditacija, nas povezujejo z absolutnim in dvigujejo zavest. Preskok v razvoju se ne zgodi takrat, ko si ga zaželimo, ampak spontano, ko smo nanj pripravljeni.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Delo na sebi ima osebne in skupne cilje.</li>
+      <li>Sreča ni nagrada za prihodnost, ampak stanje, ki ga izberemo danes.</li>
+      <li>Odnose oblikujejo tudi naše misli, ne le besede in dejanja.</li>
+      <li>Lastno ravnovesje je osnova za prispevek drugim.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kateri od osmih ciljev je za vas ta trenutek najpomembnejši?</li>
+      <li>Dopolnite stavek: »Srečen/srečna bom, ko …« Ali lahko to srečo začutite že danes?</li>
+      <li>O kom pogosto mislite slabo? Kako to vpliva na vajin odnos?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del2" data-toc="II · Kaj je poslanstvo in kako ga ozavestimo">
+  <div class="kicker">Del II</div>
+  <h2>Kaj je poslanstvo in kako ga ozavestimo</h2>
+  <p>Pet razvojnih stopenj, kot jih je predavatelj prehodil sam, in kako na koncu te poti prepoznamo svoje poslanstvo.</p>
+</div>
+
+<section class="ch" id="p6" data-toc="Razvojne stopnje šole misterijev" data-num="4">
+  <div class="ch-eyebrow"><b>Poglavje 4</b><span>≈ 5 min branja</span></div>
+  <h2>Razvojne stopnje šole misterijev</h2>
+  <p class="short">Pet stopenj kaže pot od vloge žrtve do življenja, v katerem smo to, kar smo.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <dl class="levels">
+      <dt>Prva stopnja</dt><dd>nahajam se v vlogi žrtve, sem všečen drugim</dd>
+      <dt>Druga stopnja</dt><dd>gradim kariero, sem zmagovalec in deloholik</dd>
+      <dt>Tretja stopnja</dt><dd>obvladam svoje delo, znam se sprostiti</dd>
+      <dt>Četrta stopnja</dt><dd>znam se prepustiti življenju in zaupam</dd>
+      <dt>Peta stopnja</dt><dd>živim <span class="rec">svoje</span> poslanstvo, sem to, kar sem</dd>
+    </dl>
+  </div>
+  <div class="col">
+    <p>Misteriji so bile starodavne šole, na primer grške, egipčanske in perzijske, v katerih so posvečenci poučevali modrost življenja. To znanje je bilo dolgo skrito in je šele pozneje prišlo na površje. Pet stopenj opisuje pot od odvisnosti od drugih do samouresničitve. Vsaka ima svojo osrednjo nalogo:</p>
+  </div>
+  <div class="stairs" aria-label="Pet razvojnih stopenj">
+    <div class="stair"><span class="n">1</span><div><h4>Žrtev</h4><p>Iščemo potrditev drugih in se doživljamo kot žrtev okoliščin.</p></div></div>
+    <div class="stair"><span class="n">2</span><div><h4>Zmagovalec</h4><p>Gradimo kariero, zmagujemo in pogosto pretiravamo z delom.</p></div></div>
+    <div class="stair"><span class="n">3</span><div><h4>Mojster</h4><p>Delo obvladamo in se znamo sprostiti.</p></div></div>
+    <div class="stair"><span class="n">4</span><div><h4>Zaupanje</h4><p>Znamo se prepustiti življenju in zaupati.</p></div></div>
+    <div class="stair"><span class="n">5</span><div><h4>Poslanstvo</h4><p>Živimo svoje poslanstvo; smo to, kar smo.</p></div></div>
+  </div>
+  <div class="col">
+    <h3>Pot predavatelja skozi stopnje</h3>
+    <p>Stopnje lahko beremo na celotnem življenju ali na eni karieri. Predavatelj jih je ponazoril s svojo potjo zdravilca.</p>
+    <dl class="levels">
+      <dt>1 · Žrtev</dt><dd>Ko je začel delati kot terapevt, se je počutil ogroženega. Razdajal se je, da bi ga drugi pohvalili, bil je odvisen od njihove potrditve in se bal zavrnitve. Svojega dela ni znal ovrednotiti: za terapijo je računal 1000 tolarjev (približno 4 evre) in si ni upal računati več. Na tej stopnji je ostal več let, a pravi, da je bila zelo koristna.</dd>
+      <dt>2 · Zmagovalec</dt><dd>Začel se je zavedati, da je dober. Postavil si je jasne cilje, ovrednotil svoje delo in zgradil močno zunanjo podobo, »skoraj po zraku sem hodil«. Bil je deloholik in tako utrujen, da na dopustu prve tri dni sploh ni funkcioniral.</dd>
+      <dt>3 · Mojster</dt><dd>Spoznal je, da mora delati tudi na sebi in se sprostiti. Kar je lahko počakalo do jutri, je pustil za jutri. Učil se je tehnik sproščanja, našel mir v sebi in se naučil tvorno razreševati svoje težave.</dd>
+      <dt>4 · Zaupanje</dt><dd>Začel je izražati svoje notranje potenciale in delati tisto, kar ga notranje bogati. Prej bi naredil vse za intervju; ko ni več ničesar zahteval, so ga poiskali sami. Uspeh in prepoznavnost nista bila več pomembna.</dd>
+      <dt>5 · Poslanstvo</dt><dd>Delo, ki bi ga opravljal tudi brez plačila. Tej stopnji je posvečeno naslednje poglavje.</dd>
+    </dl>
+    <h3>Stranpot druge stopnje: manipulacija</h3>
+    <p>Na drugi stopnji je predavatelj priznal tudi skušnjavo, da bi svoje sposobnosti uporabil za manipulacijo, in poudaril, da ima vsaka manipulacija svojo ceno. Manipulirajo pa lahko z nami tudi drugi, ne le v duhovnih krogih. Primer iz trgovine: na predstavitvi usnjenih oblačil je izbral jakno za 300 evrov. Ker je bila premajhna, jo je prodajalka zamenjala za večjo, na blagajni pa je bila na etiketi cena 400 evrov. Pred ženo si ni upal reči, da je ne bo kupil. Edina zaščita pred takšnimi »šolninami« je po njegovih besedah ozaveščenost: razmišljati s svojo glavo in prevzeti odgovornost.</p>
+    <p>Pomembno je ozavestiti, kje smo. Namen ni ocenjevanje, temveč orientacija. Na različnih področjih življenja smo lahko na različnih stopnjah: pri delu na tretji, v odnosih morda še na prvi. »Če prepoznaš sebe, kje se nahajaš in kaj je tvoj problem, potem lahko najdeš tudi rešitev.«</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Pet stopenj: žrtev, zmagovalec, mojster, zaupanje, poslanstvo.</li>
+      <li>Vsaka stopnja je koristna, tudi prva.</li>
+      <li>Pred manipulacijo nas varuje ozaveščenost.</li>
+      <li>Stopnja je orientacija, ne ocena, in se lahko razlikuje od področja do področja.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Na kateri stopnji ste pri delu? Na kateri v odnosih?</li>
+      <li>Kdaj ste nazadnje plačali »šolnino«, ker niste bili dovolj pozorni?</li>
+      <li>Kaj bi vam pomagalo k naslednji stopnji?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="poslanstvo" data-toc="Kaj je poslanstvo" data-num="5">
+  <div class="ch-eyebrow"><b>Poglavje 5</b><span>≈ 3 min branja</span></div>
+  <h2>Kaj je poslanstvo</h2>
+  <p class="short">Poslanstvo je tisto, kar bi delali tudi, če za to ne bi bili plačani. Ni poklic, ampak način, kako delamo.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Do svojega poslanstva, da ga ozavestiš, lahko prideš na ta način, da greš skozi različne stopnje, da razrešuješ svoje težave, svoje odvisnosti, svoje travme in vse to skupaj, in potem ozavestiš, kaj je tvoje poslanstvo. To je pa tisto v resnici, kar bi delal tudi, če ne bi rabil biti plačan.«</p>
+    <p>»Poslanstvo ni nujno vezano na poklic, ampak na način, kako delaš.«</p>
+    <p>»Moje poslanstvo je pomagati ljudem ozavestiti, kaj jih ovira pri tem, da bi bili to, kar so.«</p>
+  </div>
+  <div class="col">
+    <p>Mnogi sprašujejo, kako najti svoje poslanstvo, in pri tem pričakujejo ime poklica: ali naj bom učiteljica, mehanik ali kaj tretjega. Predavatelj je odgovoril drugače. Poslanstvo ni vezano na poklic, ampak na način, kako delamo. Enako poslanstvo lahko uresničujemo na različne načine; njegovo poslanstvo se na primer udejanja skozi knjige, predavanja, delavnice in poučevanje.</p>
+    <p>Preprost preizkus je vprašanje: <strong>ali bi to delal tudi, če ne bi potreboval denarja?</strong> Predavatelj pravi, da bi to, kar dela, delal tudi z bogastvom najbogatejših ljudi na svetu.</p>
+    <h3>Poslanstvo se ozavesti, ne izbere</h3>
+    <p>Poslanstva ne moremo nekomu določiti od zunaj, pa tudi sami ga težko »izberemo«. Pokaže se, ko gremo skozi razvojne stopnje in razrešimo težave, odvisnosti in travme, ki ga zakrivajo. Do takrat delamo, s čimer se preživljamo, in pri tem ne izgubljamo časa: tudi to je del poti.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Poslanstvo je tisto, kar bi delali tudi brez plačila.</li>
+      <li>Ni poklic, ampak način dela; uresničujemo ga lahko na več načinov.</li>
+      <li>Ozavestimo ga, ko razrešimo, kar ga zakriva.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kaj bi počeli, če ne bi več potrebovali denarja?</li>
+      <li>Kaj je skupno vsem opravilom, ob katerih pozabite na čas?</li>
+      <li>Katera težava ali strah vam ta trenutek najbolj zakriva pogled na poslanstvo?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del3" data-toc="III · V čem je smisel poslanstva">
+  <div class="kicker">Del III</div>
+  <h2>V čem je smisel poslanstva</h2>
+  <p>Merilo, po katerem vemo, da gremo v pravo smer, in vprašanje o smislu dela in standarda.</p>
+</div>
+
+<section class="ch" id="smisel" data-toc="Smisel poslanstva" data-num="6">
+  <div class="ch-eyebrow"><b>Poglavje 6</b><span>≈ 4 min branja</span></div>
+  <h2>Smisel poslanstva</h2>
+  <p class="short">Pravo smer prepoznamo po tem, da je dobro za nas, za družino, za družbo in za planet hkrati.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Če nismo popolnoma prepričani, ali gremo v pravo smer, razmislimo, da vse, kar počnem, je dobro za mene, za mojo družino, za družbo nasploh, za civilizacijo, za planet Zemljo ali pa še širše. Takrat grem v pravo smer.«</p>
+    <p>»Sreča ni od zunaj, sreča je notri.«</p>
+    <p>»Za mene to nima smisla in nisem pripravljen več delati, da bi lahko pokazal, da imam boljši avto.«</p>
+  </div>
+  <div class="col">
+    <h3>Merilo prave smeri</h3>
+    <p>Predavatelj se je skliceval na misel, ki jo pripisuje Lazarevu: kadar ne vemo, ali gremo v pravo smer, preverimo, ali je to, kar počnemo, dobro za nas, za družino, za družbo, za civilizacijo in za planet. Poslanstvo, ki zadosti temu merilu, ima smisel samo po sebi. Ni ga treba dokazovati.</p>
+    <h3>Biti koristen</h3>
+    <p>Biti koristen za sebe in za družbo je eden od ciljev dela na sebi (<a href="#p4">poglavje 3</a>). Kako hitro se lahko spremeni skupna zavest, kaže ravnanje s smetmi. Pred dvajsetimi leti so po predavateljevem spominu ljudje vrečke s smetmi metali kar skozi okno avtomobila, češ, saj ima komunala delo. Danes jih ločujemo, Slovenija pa je pri tem med naprednejšimi. Odgovornost do drugih raste, ko jo začne nositi vsak posameznik.</p>
+    <h3>Smisel dela in standarda</h3>
+    <p>Del smisla je tudi vprašanje, koliko delamo in zakaj. Predavatelj bi lahko na kredit kupil avto za 30.000 evrov, a se mu to ne zdi smiselno, ko pa se z avtom za malo več kot 10.000 evrov vozi enako dobro. Kdor malo zniža standard, lahko manj dela in lažje živi.</p>
+    <p>Na četrti stopnji (<a href="#p6">poglavje 4</a>) uspeh in prepoznavnost nista več pomembna. Predavatelj to razloži preprosto: »Če si uspešen, ti uspeh ni več pomemben. Če imaš dovolj denarja, ti denar ni več pomemben.« Smisel poslanstva torej ni v tem, da nekaj dosežemo ali pokažemo, ampak v tem, da smo, kar smo, in s tem koristimo drugim.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Merilo: dobro zame, za družino, družbo, civilizacijo in planet.</li>
+      <li>Sreča je znotraj, ne v zunanjih dosežkih.</li>
+      <li>Več dela za višji standard nima vedno smisla.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Izberite eno svojo pomembno odločitev. Ali je dobra za vas, za družino in za širšo skupnost?</li>
+      <li>Za kaj delate več, kot bi bilo potrebno? Ali je to vredno?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del4" data-toc="IV · Vsak dan na visoki ravni energije">
+  <div class="kicker">Del IV</div>
+  <h2>Vsak dan na visoki ravni energije</h2>
+  <p>Kako dvignemo raven energije in kako to vgradimo v dan.</p>
+</div>
+
+<section class="ch" id="p8" data-toc="Kako dvignemo raven energije" data-num="7">
+  <div class="ch-eyebrow"><b>Poglavje 7</b><span>≈ 4 min branja</span></div>
+  <h2>Kako dvignemo raven energije</h2>
+  <p class="short">Energijo lahko dvignemo od zunaj ali od znotraj; notranji viri trajajo dlje.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <dl class="levels">
+      <dt>od zunaj</dt><dd>ugodje, uspeh, pohvale, lepe stvari, denar, droga, alkohol, hrana</dd>
+      <dt>od znotraj</dt><dd>zavedanje, povezava z absolutnim, sprejemanje</dd>
+      <dt>biti tukaj in sedaj</dt><dd>osvobodimo se ujetosti v preteklost in prihodnost</dd>
+      <dt>energijska vadba</dt><dd>joga, či gong, tajči, meditacije, športna vadba, v <span class="rec">kateri uživamo</span> in ne pretiravamo</dd>
+    </dl>
+  </div>
+  <div class="col">
+    <p>Energijo lahko dvignemo od zunaj: z ugodjem, uspehom, pohvalami, lepimi stvarmi in denarjem, pa tudi z drogo, alkoholom ali hrano. Dobra novica nas takoj poživi. Ti viri delujejo hitro, a kratkotrajno, zato jih iščemo vedno znova, kar lahko vodi v odvisnost.</p>
+    <p>Trajnejši so notranji viri: zavedanje, povezanost z absolutnim in sprejemanje. Kdor je izurjen, lahko energijo dvigne že z namenom: »Dvigujem svojo energijo.« A ni nujno, da smo ves čas na najvišji ravni. Dovolj je optimalna, takšna, ki jo zmoremo vzdrževati. Predavatelj je to ponazoril s košnjo: visoke obrate mora imeti kosilnica, ne mi.</p>
+    <h3>Tukaj in sedaj</h3>
+    <p>Energija je ujeta v preteklosti, kadar nismo razrešili travm in neprijetnih dogodkov z ljudmi in situacijami. V prihodnosti je, kadar namesto tega, kar je zdaj na vrsti, preigravamo, kaj bo jutri, čez leto ali v pokoju: »kaj bi bilo, če bi bilo«. Ko energijo potegnemo v sedanjost, imamo več potenciala: lažje razmišljamo, smo učinkovitejši in lažje ločimo, kaj je potrebno in kaj lahko počaka.</p>
+    <h3>Vadba, v kateri uživamo</h3>
+    <p>Energijo dviguje le vadba, ki nas veseli. Kdor ima 30 kilogramov preveč in se vsak dan muči s tekom, pa ga bolijo gležnji, kolena in hrbtenica, energije ne dviguje. Telo se brani, človek postane nezadovoljen in nezadovoljstvo pogosto poje. Tudi preveč intenzivna vadba energijo porablja; dviguje jo vadba, pri kateri se zavedamo njenega pretoka.</p>
+    <p>Predavatelj je omenil še glasbo z »induciranim« možganskim valovanjem (alfa, theta, delta), ob kateri se sam lažje osredotoči pri učenju.</p>
+  </div>
+  <div class="box razlaga">
+    <div class="box-label">Uredniška opomba</div>
+    <p>Raziskave o glasbi z binavralnimi utripi in drugih oblikah »vodenega« možganskega valovanja dajejo mešane rezultate. Nekaterim ljudem pomaga pri sproščanju in zbranosti, trditve o dvigu energije pa niso znanstveno potrjene.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Zunanji viri energije delujejo hitro in kratko.</li>
+      <li>Notranji viri in prisotnost so trajnejši; dovolj je optimalna raven.</li>
+      <li>Energija, ujeta v preteklosti ali prihodnosti, nam manjka zdaj.</li>
+      <li>Pri vadbi uživamo in ne pretiravamo.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Po katerem zunanjem viru energije posegate najpogosteje?</li>
+      <li>Kje je danes ujeta vaša energija: v preteklosti ali v prihodnosti?</li>
+      <li>Katera vadba vas veseli dovolj, da bi jo izvajali redno?</li>
+    </ul>
+  </div>
+  <details class="radoved">
+    <summary>Za radovedne <span>Tava misel, nesrečna misel</span></summary>
+    <div class="in">
+      <p>Matthew Killingsworth in Daniel Gilbert (2010) sta z aplikacijo na telefonu več tisoč ljudi med dnevom sproti spraševala, kaj počnejo, o čem razmišljajo in kako se počutijo. Skoraj polovico časa so bili z mislimi drugje kot pri tem, kar so počeli, in takrat so bili v povprečju manj srečni. Biti »tukaj in sedaj« ima torej tudi merljivo plat.</p>
+    </div>
+  </details>
+</section>
+
+<section class="ch" id="p9" data-toc="Predlog dnevne rutine" data-num="8">
+  <div class="ch-eyebrow"><b>Poglavje 8</b><span>≈ 3 min branja</span></div>
+  <h2>Predlog dnevne rutine</h2>
+  <p class="short">Dobra rutina ni predpis, ampak ritem, ki ustreza vam.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <p class="lead">vse kar delamo, naj bo prilagojeno nam, tistemu s čimer se ukvarjamo, kar nam leži, osebnemu ritmu</p>
+    <dl class="levels">
+      <dt>zjutraj</dt><dd>vaje raztegovanja, telesna vadba (tek, plavanje, joga, taj či), dihalne vaje, meditacija, seks</dd>
+      <dt>ob koncu dneva</dt><dd>pregled dneva, po potrebi osvobajanja napetosti, meditacija</dd>
+      <dt>v toku dneva</dt><dd>po potrebi dvignemo energijo, se osredotočimo na <span class="rec">določeno</span> nalogo, sprostimo napetost</dd>
+    </dl>
+  </div>
+  <div class="col">
+    <p>Rutina ni predpis. Vse, kar delamo, naj bo prilagojeno nam: našemu delu, temu, kar nam leži, in osebnemu ritmu. Predavatelj je poudaril, da nekateri zjutraj ne zmorejo drugega, kot da vstanejo, spijejo kavo in nekaj časa »vegetirajo«, da pridejo k sebi. Če je to njihov ritem, s tem ni nič narobe; vadbo lahko opravijo pozneje.</p>
+    <p><strong>Zjutraj</strong> se najprej pretegnemo. Poglejte mačko, kako se preteguje. Sledi lahko tek, plavanje, joga, tajči, dihalne vaje, meditacija ali sprehod.</p>
+    <p><strong>Čez dan</strong> po potrebi dvignemo energijo (<a href="#p8">poglavje 7</a>), se osredotočimo na nalogo in sprostimo napetost. Kdor zelo naporno dela, si lahko vzame vsaj deset minut za kratko meditacijo, da obnovi energijo in je potem učinkovitejši. Raztegnemo se lahko tudi za pisalno mizo.</p>
+    <p><strong>Zvečer</strong> pregledamo dan in pred spanjem sprostimo nakopičeno napetost, morda z meditacijo. Pri tem bodimo previdni: nekatere ljudi meditacija zvečer tako poživi, da potem ne morejo zaspati.</p>
+    <p>Svojo rutino si lahko zapišete na delovni list <a href="#rutina">Moja dnevna rutina</a>.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Rutina naj sledi vašemu ritmu, ne tujemu predpisu.</li>
+      <li>Jutro za telo in dih, dan za osredotočenost in kratek odmor, večer za pregled in sprostitev.</li>
+      <li>Večerna meditacija nekatere preveč poživi.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kakšen je vaš naravni jutranji ritem?</li>
+      <li>Kje v dnevu bi našli deset minut za odmor ali meditacijo?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del5" data-toc="V · Ko se zdi, da ne zmoremo več">
+  <div class="kicker">Del V</div>
+  <h2>Ko se zdi, da ne zmoremo več</h2>
+  <p>Kako izstopimo iz mreže, prevzamemo odgovornost za svoje težave in najdemo oporo, ko rešitve ni videti.</p>
+</div>
+
+<section class="ch" id="p2" data-toc="Kako izstopimo iz mreže?" data-num="9">
+  <div class="ch-eyebrow"><b>Poglavje 9</b><span>≈ 4 min branja</span></div>
+  <h2>Kako izstopimo iz mreže?</h2>
+  <p class="short">Mreža so pravila, sistemi in notranji vzorci, ki odločajo namesto nas. Iz nje izstopimo, ko nehamo biti žrtev.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>preseči zemeljsko in biti v čisti zavesti</li>
+      <li>osvoboditi se ujetosti v sisteme, organizacije, združenja, verske sisteme, v omejitve in pravila družbe</li>
+      <li>osvoboditi se samopomembnosti</li>
+      <li>osvoboditi se potrebe po dokazovanju, da imam prav</li>
+      <li>sprejeti, da je svet takšen, kot je, natanko takšen, kot smo ga ustvarili</li>
+      <li>sprejeti, da nismo žrtve, da se nam dogaja vse tisto, kar <span class="rec">potrebujemo</span> kot izkušnjo za svoj razvoj</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p>»Mreža« je po predavateljevih besedah nevidna. Ujeti smo vanjo s svojimi prepričanji in z materialno odvisnostjo, na primer s krediti, ter z vsem, kar nam narekujejo družba in sistemi. Tako ostajamo »pridne ovčke«, ki jih je mogoče striči in molsti. Mreža so tudi notranji vzorci, kot sta samopomembnost in potreba po tem, da imamo prav.</p>
+    <p>Izstop iz mreže ni beg od sveta, ampak sprememba odnosa do njega. Predavatelj je dodal, da iz mreže lahko izstopimo, ne da bi kdo to opazil: o svobodi ni treba govoriti.</p>
+    <h3>Čista zavest</h3>
+    <p>Prva točka govori o tem, da presežemo zemeljsko in smo v čisti zavesti. Predavatelj čisto zavest razume kot božansko, absolutno, iz česar vse izvira, in ne kot podobo boga, ki jo določa kateri od verskih sistemov.</p>
+    <h3>Dokazovanje in obsojanje</h3>
+    <p>Kdor mora dokazovati, da ima prav, je že ujet, ker si s tem ustvari nasprotnike in tiste, ki ga hvalijo. Podobno velja za obsojanje: »Če obsojamo zlo, krepimo s to energijo zlo in ga bo še več na tem svetu.« Svet je takšen, kot smo ga ustvarili. To ne pomeni, da je dober, ampak da ga moramo najprej sprejeti; šele nato se lahko lotimo spremembe sebe in s tem sveta.</p>
+    <h3>Nismo žrtve</h3>
+    <p>Zadnja točka je po predavateljevih besedah zahodnemu načinu razmišljanja zelo tuja. Večina ljudi v gostilni, na srečanjih ali v družini govori, da so žrtve, da je svet nepravičen, in za svoje težave krivi druge. Kdor sprejme, da se mu dogaja to, kar potrebuje za razvoj, dobi nazaj moč, da ravna. Vloga žrtve je prva razvojna stopnja (<a href="#p6">poglavje 4</a>).</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Mreža so zunanji sistemi in notranji vzorci, ki nas omejujejo.</li>
+      <li>Izstop iz mreže je sprememba odnosa, ne beg.</li>
+      <li>Kar obsojamo, krepimo; kar sprejmemo, lahko spremenimo.</li>
+      <li>Kdor se ne doživlja kot žrtev, lahko ravna.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>V katerih pravilih, skupinah ali pričakovanjih se počutite ujeti?</li>
+      <li>Kdaj ste nazadnje vztrajali, da imate prav? Kaj vas je to stalo?</li>
+      <li>Kateri dogodek, ki ste ga doživeli kot krivico, vas je nečesa naučil?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="p3" data-toc="Razrešimo svoje težave" data-num="10">
+  <div class="ch-eyebrow"><b>Poglavje 10</b><span>≈ 4 min branja</span></div>
+  <h2>Razrešimo svoje težave</h2>
+  <p class="short">Težave razrešimo, ko zanje prevzamemo odgovornost in se za spremembo odločimo, ne le zaželimo.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>prevzemam odgovornost za nastanek in razreševanje svojih težav</li>
+      <li>zavedam se, da so posledice preteklih dejanj vidne na telesu, energijah in psihi</li>
+      <li>potrebno je v reševanje težav vključiti strokovnjake na različnih ravneh</li>
+      <li>trajne spremembe se zgodijo s spremembo stališč, prepričanj, odnosa do sebe in drugih</li>
+      <li>želja za spremembo ni dovolj, potrebne so odločitve in sprejemanje odgovornosti</li>
+      <li><span class="rec">včasih je potrebno</span> procese razreševanja ponoviti</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p>Reševanje težav se začne s prevzemom odgovornosti. Ne gre za krivdo, ampak za to, da smo pri nastanku težave sodelovali, tudi če smo bili pasivni: če nismo pravočasno šli k zdravniku ali se v dežju nismo dovolj toplo oblekli. Kdor za težave krivi okolje, sistem ali slabo hrano, od zdravnikov in terapevtov pričakuje, da jih bodo rešili namesto njega. Predavatelj predlaga, da zdravnika ob receptu vprašamo tudi: »Kaj bi moral narediti jaz, da se to ne bo ponovilo?«</p>
+    <h3>Strokovnjaki na različnih ravneh</h3>
+    <p>Posledice preteklih dejanj se kažejo na telesu, v energiji in v psihi (<a href="#ravni3">poglavje 2</a>), zato je pri resnih težavah smiselno vključiti strokovnjake z različnih področij. Predavatelj kot terapevt vedno vztraja, da diagnozo postavi zdravnik, ker ima za to znanje, specialiste in tehnologijo. Šele nato vključimo druge, ki nam pomagajo razrešiti energijske blokade in spremeniti odnos do sebe in drugih. Te ravni so razdelane v <a href="#p11">poglavju 15</a>.</p>
+    <h3>Želja ni dovolj</h3>
+    <p>Trajne spremembe pridejo šele, ko se spremenijo stališča in prepričanja. Če razmišljamo in delujemo kot prej, »živimo v preteklosti in bo naša prihodnost temu primerna«. Želja, da bi nam bilo boljše, največkrat ne spremeni ničesar. Šele odločitev pomeni, da sprejmemo odgovornost in »v paketu« vse, kar z njo pride. Začetek je naporen, ker razbijamo stare navade.</p>
+    <p>Predavatelj je delil osebno izkušnjo: ko je čez zimo pridobil nekaj kilogramov, je za mesec dni popolnoma izključil sladkor in izdelke iz moke. Po tednu dni se je enkrat »prekršil« in pojedel celo pogačo, nato pa se je spet discipliniral. Poudaril je, da pri takšni odločitvi ni pol poti. To je njegova osebna izkušnja, ne prehranski nasvet: prehrano, posebej ob bolezni, spreminjajte po posvetu z zdravnikom ali dietetikom.</p>
+    <h3>Stari program in ponavljanje</h3>
+    <p>Ko se odločimo za rekreacijo trikrat na teden, se kmalu oglasi stari program: »Saj se ti ne da.« Zato je za večino ljudi dobro, da se pridružijo skupini, ki jih drži pokonci. Tudi procese razreševanja je včasih treba ponoviti: ker jih ne jemljemo dovolj resno, ker mislimo, da smo že vse naredili, ali ker so težave v več plasteh in z vsako razrešeno plastjo dobimo energijo za globljo. To ni neuspeh, ampak del poti. Razreševanje pa naj ne postane način življenja; dovolj je, da razrešujemo sproti in občasno ponovimo globlji proces.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Odgovornost ni krivda; sodelujemo tudi, ko smo pasivni.</li>
+      <li>Najprej zdravniška diagnoza, nato drugi strokovnjaki.</li>
+      <li>Želja ni dovolj; potrebna je odločitev. Skupina pomaga premagati stari program.</li>
+      <li>Ponavljanje je del procesa.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Izberite eno težavo. Kateri del njenega nastanka je vaš?</li>
+      <li>Katero prepričanje bi se moralo spremeniti, da bi se težava trajno razrešila?</li>
+      <li>Kdo (zdravnik, terapevt, trener, skupina) bi vam lahko pri tem pomagal?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="nizka" data-toc="Ko ni videti rešitve" data-num="11">
+  <div class="ch-eyebrow"><b>Poglavje 11</b><span>≈ 4 min branja</span></div>
+  <h2>Ko ni videti rešitve</h2>
+  <p class="short">Ko ne zmoremo več, nam ne pomaga več truda, ampak več energije: tukaj in sedaj, brez obsojanja, z odločitvijo in z oporo drugih.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Naš problem ni dobro in zlo, naš problem je, ker nimamo dovolj energije, se ne dvignemo z zavestjo dovolj visoko, da bi lahko na dobro in na zlo pogledali z višine. […] Karkoli obsojam, to krepim.«</p>
+    <p>»Tisti, ki hodi po vrvi, mora za vsak korak ponovno vzpostavljati ravnovesje, drugače bo padel dol. In tudi mi.«</p>
+    <p>»Tisto, kar lahko pustiš za jutri, ne naredi danes, ker jutri morda ne bo potrebno.« <em>(dalmatinski pregovor)</em></p>
+  </div>
+  <div class="col">
+    <p>Predavanje ni imelo posebne prosojnice za trenutke, ko se zdi, da ne zmoremo več. Iz njegovih misli pa lahko sestavimo nekaj opornih točk.</p>
+    <h3>1. Potegnite energijo v sedanjost</h3>
+    <p>Ko smo izčrpani, je naša energija pogosto drugje: v nerazrešeni preteklosti ali v skrbeh za prihodnost (<a href="#p8">poglavje 7</a>). Vprašanje »kaj bi bilo, če bi bilo« nam vzame moč, ki jo potrebujemo za to, kar je na vrsti zdaj.</p>
+    <h3>2. Ravnovesje je hoja po vrvi</h3>
+    <p>Ravnovesja ne dosežemo enkrat za vselej. Kot tisti, ki hodi po vrvi, ga vzpostavljamo pri vsakem koraku. Predavatelj je dal primer: mudi se nam na sestanek, kolona je nepregledna, ni možnosti, da bi prišli pravočasno, in jeza raste. Takrat se lahko vprašamo: »Ali se splača jeziti? Si zaslužim, da sem jezen zaradi tega?« Sprejmemo, vadimo potrpežljivost in smo spet v ravnovesju.</p>
+    <h3>3. Ne obsojajte</h3>
+    <p>Kdor ves čas govori, kaj je narobe v državi, v službi in pri sosedih, izgublja energijo. Kar obsojamo, krepimo. Rešitev je, da se dvignemo višje in sprejmemo, tudi tisto, česar ne razumemo.</p>
+    <h3>4. Odločite se, ne le zaželite</h3>
+    <p>Želja nas pusti, kjer smo; odločitev nas premakne (<a href="#p3">poglavje 10</a>). Majhna, jasna odločitev je več vredna od velike želje.</p>
+    <h3>5. Poiščite oporo</h3>
+    <p>Redki zmorejo vse sami. Skupina nas spodbuja in drži pokonci, strokovnjak nam pomaga videti, česar sami ne vidimo. Tudi predavatelj po 25 letih dela še vedno gre skozi procese, ki ga vodijo.</p>
+    <h3>6. Kratka meditacija</h3>
+    <p>Že deset minut meditacije sredi dneva obnovi energijo in nas sprosti. Ni treba, da kdo ve, kaj počnemo: dovolj je, da zapremo oči.</p>
+    <h3>7. Pustite nekaj za jutri</h3>
+    <p>Predavatelj se spominja, kako so kot otroci okopavali koruzo. Ob pol devetih zvečer, ko se je že mračilo, so rekli: »Dajmo še eno vrsto, bo jutri manj.« In naslednji dan spet. Tisti dan, ko bi bilo manj, ni nikoli prišel. Kdor je »programiran«, da vsak dan naredi več, dela vedno še za jutri. Dalmatinski pregovor, »križan« z našim, bi bil morda ravno pravi.</p>
+  </div>
+  <div class="box varno">
+    <div class="box-label">Za vašo varnost</div>
+    <p>Če občutek, da ne zmorete več, traja dlje časa ali se pojavijo misli, da bi si kaj naredili, ne ostanite sami. Pokličite zaupni telefon Samarijan in Sopotnik (116 123), Klic v duševni stiski (01 520 99 00) ali svojega zdravnika; v nujnem primeru 112.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Izčrpanost je pogosto energija, ujeta v preteklosti ali prihodnosti.</li>
+      <li>Ravnovesje vzpostavljamo pri vsakem koraku znova.</li>
+      <li>Obsojanje krepi tisto, kar obsojamo.</li>
+      <li>Odločitev, opora in kratek odmor pomagajo bolj kot dodaten napor.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kaj na vašem seznamu opravil lahko počaka do jutri?</li>
+      <li>Kdo v vašem življenju vas drži pokonci, ko vam zmanjka moči?</li>
+      <li>Kaj trenutno obsojate in kaj bi se zgodilo, če bi to sprejeli?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del6" data-toc="VI · Kako razviti skrite sposobnosti">
+  <div class="kicker">Del VI</div>
+  <h2>Kako razviti skrite sposobnosti</h2>
+  <p>Telesne, energijske in umske sposobnosti, ki jih razvijamo z vajo, ter ravnovesje med delom in počitkom.</p>
+</div>
+
+<section class="ch" id="p5" data-toc="Razvoj in aktivacija sposobnosti" data-num="12">
+  <div class="ch-eyebrow"><b>Poglavje 12</b><span>≈ 3 min branja</span></div>
+  <h2>Razvoj in aktivacija sposobnosti</h2>
+  <p class="short">Sposobnosti se razvijajo z vajo, z ravnovesjem med delom in počitkom ter z vprašanjem o smislu.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>razviti telesne sposobnosti in dobro telesno pripravljenost ter ohranjati zdravje</li>
+      <li>razviti sposobnost energijske pretočnosti in se naučiti zavestno namensko dvigniti raven energij</li>
+      <li>razviti sposobnost osredotočanja</li>
+      <li>razviti sposobnost vzdržljivosti na splošno</li>
+      <li>najti ravnovesje med delom in počitkom</li>
+      <li>ne delati nepotrebnih stvari z razlogom nekaj početi, narediti samo potrebno, optimalno</li>
+      <li>vprašati se o smislu tistega, kar delamo</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p>Poglavje našteje sposobnosti, ki jih razvijamo z vajo. Prva je telesna pripravljenost in zdravje.</p>
+    <p><strong>Energijska pretočnost.</strong> Vzpostavimo jo z jogo, tajčijem, čigongom ali drugo vadbo, če se ob njej zavedamo pretoka energije in vadba ni preveč intenzivna. Preveč intenzivna vadba energijo porablja. Ko energijo začutimo, jo lahko tudi zavestno dvignemo (<a href="#p8">poglavje 7</a>).</p>
+    <p><strong>Osredotočenost.</strong> Nekateri jo imajo po naravi, drugi jo morajo vaditi. Predavatelj jo je vadil namensko in lahko zdaj osem šolskih ur predava popolnoma zbran. Mnogi to poznajo iz svojega poklica.</p>
+    <p><strong>Vzdržljivost.</strong> Iz osredotočenosti zraste vzdržljivost: da lahko dolgo ostanemo v določeni situaciji, položaju ali dejavnosti. Kdor se zna tako »naravnati«, pri tem porabi zelo malo energije.</p>
+    <h3>Delo in počitek</h3>
+    <p>Mnogi so porušili ravnovesje med delom in počitkom in se ne znajo več regenerirati. Predavatelj ne verjame, da ga lahko vzpostavi nekdo, ki dela dvanajst ur na dan. Iz terapevtske prakse se spominja ljudi, ki so zboleli zaradi preobremenjenosti: ko so si opomogli, so namesto prejšnjih desetih ur začeli delati dvanajst.</p>
+    <p>Druga polovica prosojnice zato govori o gospodarnosti: delamo le, kar je potrebno, in to optimalno, ne pa zato, da bi »nekaj počeli«. Zadnja točka poveže vse: sprašujmo se o smislu tega, kar delamo (<a href="#smisel">poglavje 6</a>).</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Telesne, energijske in umske sposobnosti razvijamo z vajo.</li>
+      <li>Preveč intenzivna vadba energijo porablja.</li>
+      <li>Osredotočenost vodi v vzdržljivost in varčevanje z energijo.</li>
+      <li>Delamo, kar je potrebno, in to optimalno.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Katera opravila v vašem dnevu so nepotrebna?</li>
+      <li>Kako bi opazili napredek v svoji osredotočenosti ali vzdržljivosti?</li>
+      <li>Koliko ur na dan delate? Koliko časa vam ostane za regeneracijo?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del7" data-toc="VII · Kako prebuditi samozdravljenje">
+  <div class="kicker">Del VII</div>
+  <h2>Kako prebuditi samozdravljenje</h2>
+  <p>Kako pričakovanja vplivajo na telo, kako prebudimo proces samozdravljenja in zakaj ga podpremo na štirih ravneh hkrati.</p>
+</div>
+
+<section class="ch" id="p7" data-toc="Placebo, nocebo" data-num="13">
+  <div class="ch-eyebrow"><b>Poglavje 13</b><span>≈ 4 min branja</span></div>
+  <h2>Placebo, nocebo</h2>
+  <p class="short">Kar pričakujemo, telo pogosto uresniči, v dobrem in v slabem.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <ul>
+      <li>placebo in nocebo učinek ustvarimo sami, naša fiziologija se nanju odziva</li>
+      <li>telo je tovarna, ki ustvari snovi, za katere verjamemo, da smo jih dobili od zunaj</li>
+      <li>naša prepričanja in sugestije v kvantnem svetu izberejo določen placebo učinek ali omejitev</li>
+      <li>zaupanje v avtoriteto, ki nam pove, da nekaj deluje, poveča bodisi placebo bodisi nocebo</li>
+      <li>epigenetika in lingvistično-valna genetika dokazujeta vpliv prepričanj, namena, čutenja, čustev na <span class="rec">aktivacijo</span> genov</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p><strong>Placebo</strong> je izboljšanje, ki ga sproži pričakovanje koristi; <strong>nocebo</strong> je poslabšanje, ki ga sproži pričakovanje škode. Predavatelj je dal preprost primer: če bi namesto aspirina vzeli tableto iz sladkorja in bili prepričani, da bo glavobol minil, bi zares minil. Telo je »tovarna«, ki na podlagi dovolj močnega prepričanja ustvari snovi, za katere verjamemo, da smo jih dobili od zunaj. Po njegovem mnenju ima zato placebo učinek vsako zdravilo: če zdravniku zaupamo, poleg kemijskega učinka deluje še zaupanje.</p>
+    <h3>Moč avtoritete</h3>
+    <p>Nocebo je druga plat. Če nam dovolj močna avtoriteta reče, da bomo do konca življenja jemali tablete za krvni tlak, jih bomo po vsej verjetnosti res, ker se tako »programiramo« in ne dopustimo nobene druge spremembe. Predavatelj zato meni, da so takšne izjave zelo odgovorne.</p>
+    <p>Kako močno deluje zaupanje, je pokazal na primeru svoje mame. Popolnoma je zaupala zdravnici, ki ji je predpisala tablete za visok krvni tlak, in jih je jemala tudi, ko je bil tlak normalen. Ker ji je zdravnica rekla, naj jih vzame ob šestih zvečer, jih je morala vzeti točno takrat; če ob šestih in petnajst minut ni bilo nikogar doma, ki bi ji jih dal, je dvignila vso vas.</p>
+    <p>Placebo ima tudi zasluge za mnoga ozdravljenja, ki jih imenujemo čudeži. Čudež je po predavateljevih besedah nekaj, česar ne znamo razložiti: kdor globoko verjame, da bo na svetem kraju ozdravel, včasih res vstane z invalidskega vozička, ker se telo biokemično odzove na njegovo zaupanje. Zato je pomembno, kaj si pripovedujemo in komu verjamemo. Ta misel podpira <a href="#p3">poglavje 10</a>: trajna sprememba zahteva spremembo prepričanj.</p>
+  </div>
+  <div class="box razlaga">
+    <div class="box-label">Uredniška opomba</div>
+    <p>Placebo in nocebo sta v medicini dobro dokumentirana učinka, epigenetika pa je uveljavljeno področje, ki proučuje, kako okolje in vedenje vplivata na izražanje genov. »Lingvistično-valna genetika« ni priznana znanstvena disciplina, navedba o »kvantnem svetu« pa izraža stališče predavanja in ni znanstveno potrjena. Predpisanih zdravil ne opuščajte brez posveta z zdravnikom.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Pričakovanje vpliva na telo v obe smeri.</li>
+      <li>Avtoriteta krepi oba učinka; izjave avtoritete so zelo odgovorne.</li>
+      <li>Bodite pozorni, čemu in komu verjamete.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kateri stavek, ki vam ga je nekoč rekla avtoriteta, še danes vpliva na vaše počutje?</li>
+      <li>Katero prepričanje o svojem zdravju bi želeli preveriti?</li>
+    </ul>
+  </div>
+  <details class="radoved">
+    <summary>Za radovedne <span>Placebo, za katerega veste</span></summary>
+    <div class="in">
+      <p>Ted Kaptchuk in sodelavci (2010) so bolnikom s sindromom razdražljivega črevesa odkrito povedali, da prejemajo tablete brez zdravilne učinkovine. Kljub temu so poročali o večjem izboljšanju kot skupina brez tablet. Pričakovanje in obred zdravljenja torej delujeta tudi, ko vemo, da gre za placebo.</p>
+      <p>Nocebo je prav tako dobro opisan: v kliničnih raziskavah ljudje, ki prejemajo placebo, pogosto poročajo o stranskih učinkih, o katerih so prebrali v navodilih za zdravilo.</p>
+    </div>
+  </details>
+</section>
+
+<section class="ch" id="p10" data-toc="Kako prebuditi proces samozdravljenja" data-num="14">
+  <div class="ch-eyebrow"><b>Poglavje 14</b><span>≈ 3 min branja</span></div>
+  <h2>Kako prebuditi proces samozdravljenja</h2>
+  <p class="short">Nihče nas ne zdravi od zunaj; strokovnjaki nam pomagajo prebuditi proces samozdravljenja.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <p class="lead">Nihče od zunaj nas ne zdravi. Vedno gre za proces samozdravljenja. Zdravnik in terapevt sta nam samo v pomoč pri aktivaciji procesa samozdravljenja.</p>
+    <p>Za bolj učinkovito reševanje težav v celostnem pristopu:</p>
+    <ul>
+      <li>se soočimo s svojim stanjem</li>
+      <li>sprejmemo odločitev (ne želje), kaj bomo naredili</li>
+      <li>razmislimo, kdo nam lahko pomaga</li>
+      <li>tvorno in odgovorno sodelujemo pri procesih</li>
+    </ul>
+  </div>
+  <div class="col">
+    <p>Osrednja misel poglavja je, da zdravljenje poteka v nas: zdravniki, terapevti in svetovalci nam pomagajo ozavestiti, kaj je narobe, in nas vodijo, da se proces samozdravljenja sproži.</p>
+    <p>Tudi zdravila so lahko pomoč pri tem. Če so se bakterije razmnožile do te mere, da imunski sistem ne zmore več, antibiotik odvečne bakterije hitro uniči; imunski sistem se v tem času oddahne in spet začne delovati. Podobno je z vročino. Predavatelj jo je vnuku razložil tako: v telo so prišli virusi, imunski sistem se z njimi pretepa, in ker je vroče enim in drugim, je vroče tudi njemu. Vročina je znak, da se organizem zmore odzvati.</p>
+    <h3>Štirje koraki</h3>
+    <p>Prosojnica predlaga nekakšen algoritem. Najprej se ustavimo in pogledamo svoje stanje; v nogometnem žargonu »stopimo na žogo«. Mnogi se ustavijo šele, ko so zelo bolni. Nato se odločimo (ne zgolj želimo), kaj bomo naredili. Tretji korak je razmislek, kdo nam lahko pomaga: pri močnih simptomih najprej zdravnik, ker zna oceniti, kako nevarno je stanje; nato po potrebi še tisti, ki nam pomaga urediti energijo ali spremeniti prepričanja. Četrti korak je tvorno sodelovanje v vseh teh procesih.</p>
+    <p>Predavatelj vedno priporoča <strong>komplementarni</strong> pristop: naravne metode uporabimo skupaj z medicino, ne namesto nje. Koraki ponovijo misel iz <a href="#p3">poglavja 10</a>: brez odločitve in odgovornosti ni trajne spremembe.</p>
+  </div>
+  <div class="box varno">
+    <div class="box-label">Za vašo varnost</div>
+    <p>Samozdravljenje dopolnjuje zdravniško obravnavo, ne nadomešča je. Pri resnih zdravstvenih težavah se posvetujte z zdravnikom in ne opuščajte predpisanega zdravljenja brez njegovega nasveta. Visoka ali dolgotrajna vročina, posebej pri otrocih, zahteva posvet z zdravnikom.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Zdravljenje poteka v nas; strokovnjaki in zdravila ga podprejo.</li>
+      <li>Štirje koraki: soočenje, odločitev, pomoč, sodelovanje.</li>
+      <li>Komplementarno, ne alternativno: skupaj z medicino.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>S katerim svojim stanjem se še niste soočili?</li>
+      <li>Kaj je razlika med vašo željo in vašo odločitvijo v tej zadevi?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="p11" data-toc="Celostni pristop" data-num="15">
+  <div class="ch-eyebrow"><b>Poglavje 15</b><span>≈ 2 min branja</span></div>
+  <h2>Celostni pristop</h2>
+  <p class="short">Težave obstajajo na več ravneh hkrati, zato jih rešujemo celostno.</p>
+  <div class="box prosojnica">
+    <div class="box-label">Prosojnica</div>
+    <dl class="levels">
+      <dt>telesna raven</dt><dd>hrana, telesne vaje, klinična somatika</dd>
+      <dt>energijska raven</dt><dd>energijska vadba, razvoj čutenja energij</dd>
+      <dt>informacijska raven</dt><dd>urejanje travm, vzorcev, prepričanj, odvisnosti</dd>
+      <dt>duhovna raven</dt><dd>urejanje odnosov, meditacija, usmeritev delov</dd>
+    </dl>
+  </div>
+  <div class="col">
+    <p>Zadnja prosojnica poveže predavanje v model štirih ravni. Je praktična podoba misli iz <a href="#ravni3">poglavja 2</a>, da smo zavest, energija in telo hkrati:</p>
+  </div>
+  <div class="cards4">
+    <div class="card"><h4>Telesna raven</h4><p>Hrana, telesne vaje in klinična somatika.</p></div>
+    <div class="card"><h4>Energijska raven</h4><p>Energijska vadba in razvoj čutenja energij.</p></div>
+    <div class="card"><h4>Informacijska raven</h4><p>Urejanje travm, vzorcev, prepričanj in odvisnosti.</p></div>
+    <div class="card"><h4>Duhovna raven</h4><p>Urejanje odnosov, meditacija in usmerjanje svojih del.</p></div>
+  </div>
+  <div class="col">
+    <p>Težava redko obstaja le na eni ravni, zato je reševanje najbolj učinkovito, ko vključuje vse štiri. To je odgovor na vprašanje iz <a href="#p3">poglavja 10</a>, katere strokovnjake in na katerih ravneh vključiti. Zemljevid svojih ravni si lahko narišete na delovnem listu <a href="#ravni">Moj zemljevid štirih ravni</a>.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Štiri ravni: telesna, energijska, informacijska, duhovna.</li>
+      <li>Učinkovita pomoč vključuje vse štiri.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Na kateri ravni je vaša največja težava?</li>
+      <li>Katero raven najbolj zanemarjate in kaj bi bil prvi majhen korak?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del8" data-toc="VIII · Vpliv na okolje in družbo">
+  <div class="kicker">Del VIII</div>
+  <h2>Vpliv na okolje in družbo</h2>
+  <p>Kako spremembe v nas segajo v družino, podjetje, tim in državo.</p>
+</div>
+
+<section class="ch" id="sistemi" data-toc="Sistemi: družina, podjetje, tim, država" data-num="16">
+  <div class="ch-eyebrow"><b>Poglavje 16</b><span>≈ 4 min branja</span></div>
+  <h2>Sistemi: družina, podjetje, tim, država</h2>
+  <p class="short">Vsak sistem je kot čoln: daleč pride le, če vsak vesla v isto smer in opravi svojo vlogo.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Družina, športni tim, podjetje, država je kot čoln, v katerem smo vsi skupaj. In zdaj eni veslajo naprej, eni veslajo nazaj. Rezultanta je, koliko gremo naprej. Eni pa delajo luknje v podu, tako da morajo še dodatno zaposliti tiste, ki mečejo vodo ven.«</p>
+    <p>»Narava ne pozna sistema, ki nima hierarhije. Nekdo mora biti glavni in odgovoren.«</p>
+    <p>»Če urejamo najprej sebe, potem urejamo svoje manjše sisteme kot družino, združenja, podjetje, potem bo sčasoma tudi država boljša.«</p>
+  </div>
+  <div class="col">
+    <p>Za ta del predavanje ni imelo prosojnice, sodi pa k naslovu cikla, »Spremenimo sebe, spremenimo svet«. Predavatelj je izhajal iz telesa: sistem je celica, sistem je organ, sistem je celotno telo. Prav tako so sistemi družina, podjetje, država, športni tim ali katero koli združenje, ki želi nekaj doseči.</p>
+    <h3>Vsak ima svojo vlogo</h3>
+    <p>Sistem pogledamo tako, kot bi pogledali telo: kdo ima katero vlogo, ali jo opravlja in kje je pomanjkljivost. Usklajen sistem lahko izkoristi vse svoje možnosti. V družini starejši hodijo v službo, otroci v šolo ali na študij. Kdor svoje vloge ne opravlja, je breme, ki ga mora sistem nadomestiti, finančno, čustveno ali z energijo. Kot primer usklajenih timov je predavatelj navedel ekipe okoli naših vrhunskih smučark, kjer vsak naredi največ, kar zna in zmore.</p>
+    <h3>Blokada v vodstvu</h3>
+    <p>Predavatelj je nekaj časa delal z menedžmentom večjih podjetij. Tako kot pri terapiji pogleda organe in njihove funkcije, je tam pogledal odnose med direktorico in vsakim od izvršnih direktorjev. V enem podjetju je opazil blokado pri finančnem direktorju. Direktorica je to takoj potrdila: na ponedeljkovih sestankih jo je vedno spodkopaval. V pogovoru se je izkazalo, da je nosil globok vzorec, da ne prizna ženske avtoritete. Ko ga je ozavestil in razrešil, je sodelovanje steklo. To je, pravi predavatelj, kot zdravljenje organizma: če slabo dela želodec, trpi vse telo.</p>
+    <h3>Jasna odgovornost</h3>
+    <p>V vsakem timu mora biti dobro postavljena hierarhija in natančno določeno, kdo je za kaj odgovoren in kdo odloča. Predavateljev oče je rekel: »V kompaniji še pes crkne.« Dva prijatelja sta ustanovila podjetje in se dogovorila, da si vse delita na pol. Šlo jima je dobro, dokler eden ni opazil, da ostaja v službi do večera, drugi pa gre domov ob treh. Predlagal je delitev 60 : 40. Nekaj mesecev pozneje sta končala na sodišču in podjetja ni bilo več, ker nihče ne more vedno prispevati enako kot drugi.</p>
+    <h3>Od sebe k državi</h3>
+    <p>Tako lahko vplivamo tudi na državo. Ko uredimo sebe, urejamo manjše sisteme: družino, združenja, podjetje. Sčasoma bodo boljši tudi tisti, ki nas vodijo, in bodo bolj prevzemali odgovornost. Imamo voditelje, kakršne si zaslužimo.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Družina, podjetje, tim in država so sistemi, podobni telesu.</li>
+      <li>Kdor ne opravlja svoje vloge, je breme, ki ga nosijo drugi.</li>
+      <li>Vsak sistem potrebuje hierarhijo in jasno odgovornost.</li>
+      <li>Sprememba države se začne pri sebi in v manjših sistemih.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kakšna je vaša vloga v družini in kakšna v službi? Jo opravljate?</li>
+      <li>V katerem vašem sistemu kdo vesla v drugo smer? Kaj lahko naredite vi?</li>
+      <li>Ali je v vašem timu jasno, kdo za kaj odgovarja?</li>
+    </ul>
+  </div>
+</section>
+
+<div class="part-head" id="del9" data-toc="IX · Vodeni proces">
+  <div class="kicker">Del IX</div>
+  <h2>Vodeni proces</h2>
+  <p>Povzetka obeh procesov, ki ju je predavatelj vodil na predavanju: na začetku axis mundi, na koncu vodeno potovanje skozi »film« prejšnjega življenja do rojstva.</p>
+</div>
+
+<section class="ch" id="axis" data-toc="Axis mundi in razreševanje vzorcev odvisnosti" data-num="17">
+  <div class="ch-eyebrow"><b>Poglavje 17</b><span>≈ 4 min branja</span></div>
+  <h2>Axis mundi in razreševanje vzorcev odvisnosti</h2>
+  <p class="short">Axis mundi, »os sveta«, nas poveže z absolutnim in z zemljo. V tem stanju se lažje osvobodimo podzavestnih vzorcev odvisnosti.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Axis mundi je najbolj učinkovito in enostavno sredstvo oziroma način povezovanja z absolutnim, čisto zavestjo, božanskim in preko telesa z zemljo.«</p>
+    <p>»Nekje sem prebral, da najhujši virus na svetu je napačna ideja, ki ti jo nekdo vcepi v glavo, in ti potem to idejo razvijaš do iznemoglosti.«</p>
+    <p>»Sprejemam vse ljudi, tudi če niso duhovni po naših merilih, kajti vsak je popoln ravno za tisto stopnjo zavesti, na kateri se nahaja.«</p>
+  </div>
+  <div class="col">
+    <h3>Namen</h3>
+    <p>S tem procesom je predavatelj začel večer. Ko postavimo axis mundi, smo v nekoliko spremenjenem stanju zavesti, v katerem se um ne vmešava in »ne kvari procesa«. Takrat smo po njegovih besedah dovzetni za spremembo prepričanj in podzavestnih vzorcev odvisnosti.</p>
+    <p>Vzorce odvisnosti primerja z virusi. Biološki, računalniški in »miselni« virus imajo skupno lastnost: razmnožujejo se lahko le, če najdejo nosilca. Vzorci so kot programčki, ki jih nosimo večinoma nezavedno in ki za svojo rast potrebujejo našo energijo. Znižujejo nam vibracije, omejujejo razvoj ter kvarijo odnose v družini, v službi in v družbi.</p>
+    <h3>Potek</h3>
+    <ol>
+      <li>Zapremo oči. Kdor mora kašljati, se izkašlja; to ne moti drugih.</li>
+      <li>Izrazimo namen: postaviti os sveta, dvigniti vibracije in raven zavesti ter se odpreti za razreševanje vzorcev odvisnosti.</li>
+      <li>Ob vdihu si predstavljamo, da z zrakom vdihujemo tudi svetlobo in energijo, jo vodimo do srca in jo ob izdihu širimo po telesu kot ljubezen do sebe.</li>
+      <li>Kot bitje na vseh ravneh se brezpogojno predamo in povežemo z absolutnim, s čisto zavestjo. Ta prihaja navzdol skozi um in telo ter nas povezuje z zemljo; stojimo kot v stebru energije, ki teče.</li>
+      <li>V mislih si rečemo, da se osvobajamo potrebe, da bi nadzirali proces, in da se odpiramo tistemu, kar nam je najbolj sveto.</li>
+      <li>Nato se odpremo za razrešitev posameznih vzorcev. Ob vsakem samo pustimo, da teče energija, ne razmišljamo in sprejmemo stavek, ki sledi.</li>
+      <li>Počasi odpremo oči.</li>
+    </ol>
+    <p>Vzorci, ki jih je predavatelj razreševal s skupino, in stavki sprejemanja, ki jih spremljajo:</p>
+    <dl class="levels">
+      <dt>materialno</dt><dd>Sprejemam svet in sebe, tudi če nimam nič materialnega. Nisem več odvisen od materialnosti, lahko pa imam.</dd>
+      <dt>čustvene težave</dt><dd>Moje vedenje je usklajeno s tem, kar čutim. Sprejemam sebe in druge brezpogojno, tudi če sem čustveno prizadet.</dd>
+      <dt>starši</dt><dd>Nisem več ujet v energije staršev, tudi če niso več živi. Svoboden sem.</dd>
+      <dt>otroci</dt><dd>Sprejemam otroke kot svobodna bitja.</dd>
+      <dt>biti popoln</dt><dd>Sprejemam sebe, tudi kadar ni vse popolno, in druge, kadar niso popolni.</dd>
+      <dt>biti najboljši</dt><dd>Sprejemam sebe, tudi kadar nisem najboljši, in se ne primerjam z drugimi.</dd>
+      <dt>duhovnost</dt><dd>Sprejemam vse ljudi, tudi če niso duhovni po naših merilih.</dd>
+    </dl>
+    <h3>Kaj lahko doživimo</h3>
+    <p>Kdor vzorca nima, ne bo opazil ničesar. Kdor ga ima, lahko začuti olajšanje, energijo, toploto, pretok ali kaj povsem drugega. Nekateri začnejo kašljati že pred procesom, ker podzavest ve, da se bodo soočili z nečim. Predavatelj to povezuje z grlom kot središčem izražanja in sprejemanja sebe.</p>
+  </div>
+  <div class="box varno">
+    <div class="box-label">Za vašo varnost</div>
+    <p>Ta povzetek ni navodilo za samostojno izvajanje. Proces lahko kadar koli prekinete tako, da odprete oči. Če se ob njem pojavijo močna čustva ali stiska, ki ne mine, se pogovorite s strokovnjakom ali pokličite zaupni telefon Samarijan in Sopotnik (116 123).</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Axis mundi nas poveže navzgor z absolutnim in navzdol z zemljo.</li>
+      <li>Vzorci odvisnosti so kot virusi: rastejo z našo energijo.</li>
+      <li>Vsak razrešen vzorec spremlja stavek sprejemanja.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Kateri od sedmih vzorcev se vas najbolj dotakne?</li>
+      <li>Katero »napačno idejo« o sebi ste nekoč sprejeli in jo še vedno hranite?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ch" id="film" data-toc="Film življenja" data-num="18">
+  <div class="ch-eyebrow"><b>Poglavje 18</b><span>≈ 4 min branja</span></div>
+  <h2>Film življenja</h2>
+  <p class="short">Vodeno potovanje skozi prejšnje življenje, smrt in dušni svet do lastnega rojstva, z vprašanjem, ali smo izpolnili svojo nalogo.</p>
+  <div class="box izpred">
+    <div class="box-label">Iz predavanja<small>rahlo urejeno</small></div>
+    <p>»Ne se ustrašit tega, nikogar ne bom pustil tam, ker v tem procesu istočasno ste v tem hologramu in se tudi zavedate vsega, in samo odprete oči in ste tukaj.«</p>
+    <p>»Mi imamo v sebi zaščitne mehanizme, da ne vidimo in ne doživimo za nazaj tisto, kar bi bilo preveliko breme za nas.«</p>
+    <p>»Morda se zavedam, da nisem izpolnil svojega poslanstva? Mi je morda žal, da nisem deloval drugače?«</p>
+  </div>
+  <div class="col">
+    <p>Napovedan je bil »film celega življenja«, predavatelj pa je s privolitvijo udeležencev izvedel skupinsko regresijo v »hologram« prejšnjega življenja. Po njegovih izkušnjah okoli 80 odstotkov udeležencev pri tem nekaj začuti ali vidi. Kdor ni želel sodelovati, je lahko ostal pasiven ali odšel.</p>
+    <h3>Namen</h3>
+    <p>Vsak si izbere enega od treh namenov: vstopiti v prejšnje življenje; vstopiti v življenje, ki je zanj pomembno; ali vstopiti v življenje, v katerem je nastal vzrok sedanje težave, na primer zakaj ima ravno tega partnerja.</p>
+    <h3>Potek</h3>
+    <ol>
+      <li><strong>Sprostitev.</strong> Vdihujemo svetlobo do srca in jo širimo po telesu. Ob vsakem izdihu si rečemo »sproščam se«; telo postaja lahkotno, meja telesa se izgublja.</li>
+      <li><strong>Vstop.</strong> Trikrat globoko vdihnemo in ob tretjem izdihu »pademo« v hologram izbranega življenja. Tam se stabiliziramo in okrepimo svojo energijo.</li>
+      <li><strong>Raziskovanje.</strong> Z namenom se premikamo med situacijami, naprej in nazaj. Ne zadržujemo se dolgo v eni. Opazujemo ljudi in se sprašujemo, ali so tudi v našem sedanjem življenju.</li>
+      <li><strong>Pred smrtjo.</strong> Premaknemo se v pozno starost in v dan pred smrtjo: kje smo, kdo je z nami, kaj čutimo, ali smo izpolnili svoje poslanstvo.</li>
+      <li><strong>Prehod.</strong> Zavestno se kot energijsko telo dvignemo iz telesa, lebdimo nad njim in opazujemo, kaj se dogaja. Nato se premaknemo do pogreba in na nagrobniku preberemo ime, priimek, datum smrti in kraj.</li>
+      <li><strong>Dušni svet.</strong> Prelistamo minulo življenje: ali smo izpolnili nalogo, kaj nismo naredili in bomo naredili v tem življenju.</li>
+      <li><strong>Izbira.</strong> Odločimo se za točno določene starše in za trenutek spočetja. Opazujemo, kako se v maternici razvijamo iz meseca v mesec.</li>
+      <li><strong>Porod v treh fazah.</strong> Najprej popoln mir, toplota in varnost (arhetip nebes). Nato porodni krči, zmedenost, strah in kaos (arhetip pekla). Nazadnje rojevanje: sila nas potiska ven, prerežejo nam popkovino, prvič vdihnemo in se stisnemo k mami.</li>
+      <li><strong>Prebujenje.</strong> Trikrat vdihnemo in izdihnemo, vse bolj se zavedamo telesa in prostora, in odpremo oči.</li>
+    </ol>
+    <h3>Kaj lahko doživimo</h3>
+    <p>Nekateri vidijo podobe, drugi le čutijo, nekateri ne doživijo ničesar posebnega. Kar se pokaže, je po predavateljevih besedah toliko, kolikor smo se pripravljeni prepustiti. Za poslanstvo je najpomembnejši trenutek v dušnem svetu: vprašanje, kaj bomo v tem življenju naredili drugače.</p>
+  </div>
+  <div class="box razlaga">
+    <div class="box-label">Uredniška opomba</div>
+    <p>Regresija v prejšnja življenja izraža predavateljev pogled in ni znanstveno potrjena. Podobe, ki se pojavijo v sproščenem stanju, lahko izvirajo tudi iz domišljije in spomina. Lahko jih beremo kot simbolno sporočilo o sedanjem življenju.</p>
+  </div>
+  <div class="box varno">
+    <div class="box-label">Za vašo varnost</div>
+    <p>Ta povzetek ni navodilo za samostojno izvajanje. Regresije ne izvajajte sami, posebej ne ob hudi duševni stiski, po travmi, v nosečnosti ali ob psihiatrični bolezni. Proces lahko kadar koli prekinete tako, da odprete oči. Če po njem ostanejo močna čustva ali tesnoba, se obrnite na strokovnjaka ali pokličite Samarijan in Sopotnik (116 123) ali Klic v duševni stiski (01 520 99 00); v nujnem primeru 112.</p>
+  </div>
+  <div class="box kljucne">
+    <div class="box-label">Ključne točke</div>
+    <ul>
+      <li>Izvedena je bila skupinska regresija od prejšnjega življenja do rojstva.</li>
+      <li>Ves čas se zavedamo sebe in proces lahko končamo z odprtjem oči.</li>
+      <li>Osrednje vprašanje je, ali smo izpolnili svojo nalogo in kaj bomo naredili zdaj.</li>
+    </ul>
+  </div>
+  <div class="box vprasanja">
+    <div class="box-label">Vprašanja zase</div>
+    <ul>
+      <li>Če bi danes pogledali nazaj na svoje življenje, kaj bi vam bilo žal, da niste naredili?</li>
+      <li>Kaj lahko od tega naredite že ta mesec?</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="part-head" id="delovni" data-toc="Delovni del">
+  <div class="kicker">Delovni del</div>
+  <h2>Vaša delovna lista</h2>
+  <p>Natisnite ju in izpolnite s pisalom.</p>
+</div>
+
+<section class="ch" id="rutina" data-toc="Moja dnevna rutina" data-num="·">
+  <div class="ch-eyebrow"><b>Delovni list</b><span>k poglavjema 7 in 8</span></div>
+  <h2>Moja dnevna rutina</h2>
+  <div class="col">
+    <p>Zapišite, kaj boste naredili v posameznem delu dneva. Izberite dejavnosti, ki vam ležijo in ustrezajo vašemu ritmu; začnite z eno do dvema.</p>
+  </div>
+  <div class="tbl journal scroll-x">
+    <table>
+      <thead><tr><th>Del dneva</th><th>Kaj bom naredil(a)</th><th>Koliko časa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zjutraj</strong><br>telo in dih</td><td></td><td></td></tr>
+        <tr><td><strong>V toku dneva</strong><br>energija in osredotočenost</td><td></td><td></td></tr>
+        <tr><td><strong>Ob koncu dneva</strong><br>pregled in sprostitev</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="ch" id="ravni" data-toc="Moj zemljevid štirih ravni" data-num="·">
+  <div class="ch-eyebrow"><b>Delovni list</b><span>k poglavjema 14 in 15</span></div>
+  <h2>Moj zemljevid štirih ravni</h2>
+  <div class="col">
+    <p>Izberite težavo, ki jo želite razrešiti. Za vsako raven zapišite, kaj opažate in kateri bo vaš prvi korak. Na koncu dopišite, kdo vam lahko pomaga.</p>
+  </div>
+  <div class="tbl journal scroll-x">
+    <table>
+      <thead><tr><th>Raven</th><th>Kaj opažam</th><th>Prvi korak</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Telesna</strong><br>hrana, gibanje, telo</td><td></td><td></td></tr>
+        <tr><td><strong>Energijska</strong><br>vadba, čutenje energije</td><td></td><td></td></tr>
+        <tr><td><strong>Informacijska</strong><br>travme, vzorci, prepričanja</td><td></td><td></td></tr>
+        <tr><td><strong>Duhovna</strong><br>odnosi, meditacija, dejanja</td><td></td><td></td></tr>
+        <tr><td><strong>Kdo mi lahko pomaga</strong></td><td colspan="2"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Učbenik je nastal po predavanju Marjana Ogorevca »Kako lahko živimo to, kar smo« (6. predavanje cikla »Spremenimo sebe, spremenimo svet«), posnetek: <a href="https://www.youtube.com/watch?v=7G24uSBOPeE">youtube.com/watch?v=7G24uSBOPeE</a>. Okvirji Prosojnica in Iz predavanja povzemajo predavanje; povezovalno besedilo, ključne točke, vprašanja in delovna lista so uredniški dodatek. Za osebno uporabo.</p>
+  <p>Delovni osnutek.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  // Kazalo iz naslovov delov in poglavij
+  var list=document.getElementById("toc-list"), plist=document.getElementById("print-toc-list");
+  function span(c,t){var s=document.createElement("span");s.className=c;s.textContent=t;return s;}
+  document.querySelectorAll("[data-toc]").forEach(function(el){
+    var li=document.createElement("li"), a=document.createElement("a");
+    a.href="#"+el.id;
+    var part=el.classList.contains("part-head");
+    if(part){li.className="part";a.textContent=el.dataset.toc;}
+    else{var s=document.createElement("span");s.textContent=el.dataset.num||"·";a.appendChild(s);a.appendChild(document.createTextNode(el.dataset.toc));}
+    li.appendChild(a);list.appendChild(li);
+    // Kazalo za tisk: številka strani iz data-page (vpiše jo izdelava PDF)
+    var pli=document.createElement("li");
+    if(part)pli.className="part";else pli.appendChild(span("n",el.dataset.num||"·"));
+    pli.appendChild(span("t",el.dataset.toc));pli.appendChild(span("dots",""));
+    var pg=span("pg",el.dataset.page||"");pg.dataset.for=el.id;pli.appendChild(pg);
+    plist.appendChild(pli);
+  });
+  document.getElementById("print-btn").addEventListener("click",function(){window.print();});
+
+  // Za radovedne: pri tiskanju odpri, potem vrni
+  var rad=document.querySelectorAll("details.radoved"), was=[];
+  window.addEventListener("beforeprint",function(){rad.forEach(function(d,i){was[i]=d.open;d.open=true;});});
+  window.addEventListener("afterprint",function(){rad.forEach(function(d,i){d.open=!!was[i];});});
+
+  // Na ozkih zaslonih kazalo zaprto
+  if(window.matchMedia&&window.matchMedia("(max-width:1019px)").matches){var d=document.getElementById("toc-d");if(d)d.removeAttribute("open");}
+})();
+</script>
+</body>
+</html>
